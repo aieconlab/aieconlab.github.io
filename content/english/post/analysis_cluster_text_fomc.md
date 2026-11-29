@@ -1,5 +1,5 @@
 ---
-title: "비지도학습의 경제학 (하) — 경제지표와 성명 문구로 본 미국 연방공개시장위원회(FOMC)의 정례회의"
+title: "비지도학습의 경제학 (하): 경제지표와 성명 문구로 본 미국 연방공개시장위원회(FOMC)의 정례회의"
 date: 2026-11-29T21:17:05+09:00
 lastmod: 2026-11-29T21:17:05+09:00
 images:
@@ -502,11 +502,11 @@ $$
 
 ### C.2 연재와 관련 글 {#fomc-related-reading}
 
-- 송하윤. 「비지도학습의 경제학 (상) — FRED-MD로 추정한 미국 월별 경제지표의 공통요인」. ([상편](/post/analysis_pca_fredmd/))
+- 송하윤. 「비지도학습의 경제학 (상): FRED-MD로 추정한 미국 월별 경제지표의 공통요인」. ([상편](/post/analysis_pca_fredmd/))
 - 송하윤 (2023). 「기계학습 (머신러닝, Machine Learning; ML)의 분류와 경제학적 접근」. ([연재 2편](/post/ml_category/))
 - 송하윤 (2026). 「지도학습의 경제학: 예측과 인과 사이」. ([연재 3편](/post/analysis_prediction_vs_causation/))
 - 송하윤 (2026). 「잔차끼리의 회귀: 이중 머신러닝(DML)의 수학과 401(k) 재추정」. ([연재 4편](/post/analysis_dml_401k/))
-- 주영민 (2026). 「한국의 AI 도입과 직업별 AI 노출 — Anthropic Economic Index로 본 근거」. ([원문](/post/ai-adoption-korea/))
+- 주영민 (2026). 「한국의 AI 도입과 직업별 AI 노출: Anthropic Economic Index로 본 근거」. ([원문](/post/ai-adoption-korea/))
 - 주영민 (2026). 「계량경제학 개관과 분야별 최신 연구 동향」. ([5.2절](/post/recent-research-econometrics/#ko-s5-2))
 
 </details>

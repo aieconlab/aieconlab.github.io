@@ -1,5 +1,5 @@
 ---
-title: "비지도학습의 경제학 (상) — FRED-MD로 추정한 미국 월별 경제지표의 공통요인"
+title: "비지도학습의 경제학 (상): FRED-MD로 추정한 미국 월별 경제지표의 공통요인"
 date: 2026-11-29T21:17:04+09:00
 images:
   - "images/post/pca_fredmd_cover.png"
@@ -693,7 +693,7 @@ FRED-MD의 변환 코드는 1이 수준, 2가 1차 차분, 3이 2차 차분, 4�
 - Ahn, S. C. & A. R. Horenstein (2013). Eigenvalue Ratio Test for the Number of Factors. *Econometrica* 81(3), 1203–1227. <cite class="article-ref">(<a href="https://doi.org/10.3982/ECTA8968">원문</a>)</cite>
 - Bai, J. & S. Ng (2023). Approximate Factor Models with Weaker Loadings. *Journal of Econometrics* 235(2), 1893–1916. 본문의 명제 표기는 저자 원고 v4를 따릅니다. <cite class="article-ref">(<a href="https://arxiv.org/abs/2109.03773v4">저자 원고 v4</a>)</cite>
 - Onatski, A. (2012). Asymptotics of the Principal Components Estimator of Large Factor Models with Weakly Influential Factors. *Journal of Econometrics* 168(2), 244–258. <cite class="article-ref">(<a href="https://doi.org/10.1016/j.jeconom.2012.01.034">원문</a>)</cite>
-- Freyaldenhoven, S. (2022). Factor Models with Local Factors — Determining the Number of Relevant Factors. *Journal of Econometrics* 229(1), 80–102. <cite class="article-ref">(<a href="https://simonfreyaldenhoven.github.io/papers/local_factors.pdf">저자 원고</a>)</cite>
+- Freyaldenhoven, S. (2022). Factor Models with Local Factors: Determining the Number of Relevant Factors. *Journal of Econometrics* 229(1), 80–102. <cite class="article-ref">(<a href="https://simonfreyaldenhoven.github.io/papers/local_factors.pdf">저자 원고</a>)</cite>
 - Jin, S., K. Miao & L. Su (2021). On Factor Models with Random Missing: EM Estimation, Inference, and Cross Validation. *Journal of Econometrics* 222(1), 745–777. <cite class="article-ref">(<a href="https://doi.org/10.1016/j.jeconom.2020.08.002">원문</a>)</cite>
 - Xiong, R. & M. Pelger (2023). Large Dimensional Latent Factor Modeling with Missing Observations and Applications to Causal Inference. *Journal of Econometrics* 233(1), 271–301. <cite class="article-ref">(<a href="https://arxiv.org/abs/1910.08273v6">저자 원고 v6</a>)</cite>
 - Hamilton, J. D., X. Ma & J. Xi (2026). Principal Component Analysis for a Mix of Stationary and Nonstationary Variables. arXiv 2608.23732v1. <cite class="article-ref">(<a href="https://arxiv.org/abs/2608.23732v1">원문</a>)</cite>

@@ -129,6 +129,12 @@ html.ui-language-pending [data-ui-language-option] {
   color: #ffffff;
 }
 
+.card-body .balanced-card-title {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
 /* Korean typography for titles over the restored homepage hero. */
 .featured-post-content h2,
 .featured-post-content .post-title {

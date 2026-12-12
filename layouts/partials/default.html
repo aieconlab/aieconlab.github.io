@@ -83,7 +83,7 @@
               </div>
               {{ end }}
               <div class="card-body">
-                <h3 class="h4"><a class="post-title" href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+                <h3 class="h4{{ if .Params.balanceCardTitle }} balanced-card-title{{ end }}"><a class="post-title" href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
                 <ul class="list-inline post-meta mb-3">
                   <li class="list-inline-item"><span data-ui-i18n="categories">{{ i18n "categories" }}</span> :
                     {{ range $i,$p:= .Params.Categories }}{{if ne $i 0}},{{end}}<a

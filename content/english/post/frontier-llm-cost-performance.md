@@ -8,6 +8,7 @@ summary: "종합지수 62.2점을 기록한 세 설정의 과제당 평균 비�
 categories: ["AI_분석"]
 tags: ["AI", "LLM", "ECONOMICS", "BENCHMARK"]
 type: "regular"
+balanceCardTitle: true
 draft: false
 ---
 

@@ -8,6 +8,7 @@ summary: "Claude Fable 5.2의 max가 종합지수 64.8점으로 가장 높았습
 categories: ["AI_트렌드"]
 tags: ["AI", "LLM", "ECONOMICS", "BENCHMARK"]
 type: "regular"
+balanceCardTitle: true
 draft: false
 ---
 

@@ -13,7 +13,7 @@ categories: ["AI_분석"]
 tags: ["AI","ECONOMICS","R&D","PARADOX","KNOWLEDGE"]
 type: "featured" # available type (regular or featured)
 math: true
-draft: true
+draft: false
 ---
 
 필자는 그동안 현대 기술혁신 경제학의 근간이 되는 **과업 기반 접근(task-based approach)** 을 여러 차례 소개해 왔다. 이 접근의 핵심은 단순하면서도 강력하다. 어떠한 재화나 서비스의 생산을 하나의 덩어리가 아니라 수많은 **과업(task)들의 묶음**으로 보고, 기술이 어떤 과업을 사람에게 혹은 기계에게 (또는 숙련노동자 혹은 비숙련노동자에게) 맡기는지를 살핀다.  
@@ -50,7 +50,7 @@ AI는 이런 추세를 반전시킬 잠재력을 지니고 있다. 한 사람이
 2. **M(엠)**: AI가 맡은 과업들에서의 평균적인 생산성. AI가 **얼마나 잘** 일하는가를 나타낸다. 사람의 생산성은 모든 과업에서 같다고 단순화해 H로 둔다.
 3. **θ(세타)**: 과업들 사이의 보완성, 곧 **병목의 강도**.
 
-![존스(2025)의 과업 기반 R&D 모형](jones_task_model_schematic.png)
+![존스(2025)의 과업 기반 R&D 모형](/images/post/jones_task_model_schematic.png)
 
 *그림. 존스(2025)의 과업 기반 R&D 모형을 설명하기 위해 필자가 만든 예시*
 

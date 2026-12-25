@@ -70,6 +70,7 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
+summary:focus-visible,
 [tabindex]:not([tabindex="-1"]):focus-visible {
   outline: 3px solid #2563eb !important;
   outline-offset: 3px !important;
@@ -465,6 +466,25 @@ img[src$="logo.svg"] {
   header .navbar-brand img {
     width: 220px;
   }
+}
+
+/* Sidebar tags: everything after the top 10 is folded. */
+.widget-tags-more summary {
+  display: inline-block;
+  margin-bottom: 0.62rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.widget-tags-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.widget-tags-more:not([open]) .widget-tags-more__close,
+.widget-tags-more[open] .widget-tags-more__open {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

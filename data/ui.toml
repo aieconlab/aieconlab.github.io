@@ -4,6 +4,8 @@ search_placeholder = { ko = "검색어를 입력하고 Enter를 누르세요", e
 latest_article = { ko = "최신 글", en = "Latest posts" }
 categories = { ko = "카테고리", en = "Categories" }
 tags = { ko = "태그", en = "Tags" }
+tags_show_more = { ko = "태그 {count}개 더 보기", en = "Show {count} more tags" }
+tags_show_less = { ko = "태그 접기", en = "Show fewer tags" }
 search = { ko = "검색", en = "Search" }
 date = { ko = "작성일", en = "Published" }
 posted_by = { ko = "이 저자의 글", en = "Posts by this author" }

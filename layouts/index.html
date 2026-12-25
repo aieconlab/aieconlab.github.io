@@ -7,7 +7,8 @@
 
 {{ $postPages := where site.RegularPages "Section" "in" site.Params.mainSections }}
 {{ .Scratch.Set "where" $postPages }}
-{{ $paginator := .Paginate (where (.Scratch.Get "where") "Section" "in" site.Params.mainSections) }}
+{{/* 6 posts per page on the home page; other lists use `paginate` in config.toml */}}
+{{ $paginator := .Paginate (where (.Scratch.Get "where") "Section" "in" site.Params.mainSections) 6 }}
 {{ $showFeatured := and (gt (len $featuredPosts) 0) (eq $paginator.PageNumber 1) }}
 
 <h1 class="sr-only">

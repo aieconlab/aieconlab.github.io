@@ -1,0 +1,806 @@
+---
+title: "AI 조직의 경제학 (하): 나눌 수 있는 일, 이어 가야 하는 일"
+date: 2026-12-26T00:30:00+09:00
+# post thumb
+images:
+  - "images/post/ai_organization_2_cover.png"
+#author
+author: "주영민 (Youngmin Ju)"
+# description
+description: "AI 에이전트를 여럿 붙이면 일을 더 잘할까요. 구글 리서치·구글 딥마인드·MIT 연구진이 260가지 구성을 비교한 실험을 읽고, 팀이 유리한 일과 혼자가 나은 일을 분업의 경제학으로 설명합니다."
+# 목록/검색/RSS에 쓰이는 요약 (완성형 HTML은 자동 요약이 불가능하므로 직접 지정)
+summary: "AI 에이전트 팀의 성과는 과제에 따라 단일 에이전트보다 81% 높거나 70% 낮았습니다. 독립된 갈래로 나뉘는 금융 분석은 팀이 앞섰고, 앞 단계의 판단을 이어받아야 하는 제작 계획은 혼자가 나았습니다. 260가지 구성을 비교한 실험을 분업의 경제학으로 읽습니다."
+# Taxonomies
+categories: ["AI_분석"]
+tags: ["AI","AGENT","ECONOMICS","PRODUCTIVITY","RESEARCH"]
+type: "featured" # available type (regular or featured)
+# 완성형 HTML 문서 게시 방식 (layouts/_default/standalone.html)
+layout: "standalone"
+url: "/post/ai-organization-2/"
+draft: false
+---
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 조직의 경제학 (하): 나눌 수 있는 일, 이어 가야 하는 일</title>
+<meta name="description" content="AI 에이전트를 여럿 붙이면 일을 더 잘할까. 구글 리서치·딥마인드·MIT의 260개 구성 실험으로 분업의 이득과 조정 비용을 따져 봅니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* VOICE work: a long analytical read for economists and AI practitioners, calm and exact
+   IDEA an economics-desk research brief: finding first, one chart, ruled tables, sources at the foot
+   PICTURE dot plot of team-vs-solo change on six tasks, one team structure lit at a time
+   COLOUR warm off-white page, near-black ink, one blue accent for the chosen structure, grey for the rest
+   TYPE Fraunces for display numerals, Pretendard (system Korean fallback) for text, tabular figures in tables
+   LAYOUT one 720px reading column; chart spans the column under the headline; on phones labels sit above each strip */
+:root {
+  color-scheme: light;
+  --sans: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  --display: 'Fraunces', 'Pretendard', -apple-system, 'Apple SD Gothic Neo', Georgia, serif;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --page: #f9f9f7;
+  --surface: #fcfcfb;
+  --ink: #171716;
+  --ink-2: #52514e;
+  --muted: #6b6963;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --zero: #8f8d85;
+  --line: rgba(11, 11, 11, 0.10);
+  --accent: #2a78d6;
+  --accent-ink: #1c5cab;
+  --dim: #898781;
+  --tint: rgba(42, 120, 214, 0.08);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #0d0d0d;
+    --surface: #1a1a19;
+    --ink: #f0efec;
+    --ink-2: #c3c2b7;
+    --muted: #a3a198;
+    --grid: #2c2c2a;
+    --axis: #45443f;
+    --zero: #77756e;
+    --line: rgba(255, 255, 255, 0.10);
+    --accent: #3987e5;
+    --accent-ink: #86b6ef;
+    --dim: #898781;
+    --tint: rgba(57, 135, 229, 0.14);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d;
+  --surface: #1a1a19;
+  --ink: #f0efec;
+  --ink-2: #c3c2b7;
+  --muted: #a3a198;
+  --grid: #2c2c2a;
+  --axis: #45443f;
+  --zero: #77756e;
+  --line: rgba(255, 255, 255, 0.10);
+  --accent: #3987e5;
+  --accent-ink: #86b6ef;
+  --dim: #898781;
+  --tint: rgba(57, 135, 229, 0.14);
+}
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 16px; }
+body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.8; letter-spacing: -0.005em; word-break: keep-all; overflow-wrap: break-word; overflow-x: clip; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 20px 72px; }
+a { color: var(--accent-ink); text-underline-offset: 3px; }
+p { margin: 0 0 16px; }
+sup { line-height: 0; }
+
+header.hero { padding: 56px 0 24px; }
+.kicker { font-family: var(--display); font-size: 14px; font-weight: 600; letter-spacing: 0.06em; color: var(--accent-ink); margin: 0 0 14px; }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(32px, 7vw, 48px); line-height: 1.22; letter-spacing: -0.02em; margin: 0 0 16px; text-wrap: balance; }
+.dek { font-size: 19px; line-height: 1.65; color: var(--ink-2); margin: 0 0 18px; }
+.meta { font-size: 13.5px; line-height: 1.6; color: var(--muted); margin: 0; }
+.series { font-size: 15.5px; line-height: 1.65; color: var(--ink-2); margin: 0 0 14px; }
+
+.summary { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 18px 20px 8px; margin: 28px 0 8px; }
+.summary .label { font-weight: 700; margin: 0 0 8px; }
+.summary ul { margin: 0; padding-left: 1.15em; }
+.summary li { margin-bottom: 10px; }
+
+nav.toc { margin: 24px 0 0; font-size: 14.5px; line-height: 1.7; }
+nav.toc .label { font-weight: 700; color: var(--ink-2); margin: 0 0 6px; }
+nav.toc ol { margin: 0; padding-left: 1.4em; columns: 2; column-gap: 28px; }
+nav.toc a { text-decoration: none; }
+nav.toc a:hover { text-decoration: underline; }
+
+h2 { font-size: 24px; line-height: 1.4; letter-spacing: -0.015em; margin: 60px 0 16px; scroll-margin-top: 16px; }
+h2 .num { font-family: var(--display); font-weight: 600; color: var(--accent-ink); margin-right: 10px; }
+h3 { font-size: 18.5px; line-height: 1.45; margin: 34px 0 10px; }
+
+blockquote.pull { margin: 24px 0; padding: 2px 0 2px 18px; border-left: 3px solid var(--axis); }
+blockquote.pull p { font-family: var(--display); font-style: italic; font-weight: 500; font-size: 21px; line-height: 1.5; margin: 0 0 6px; }
+blockquote.pull footer { font-size: 13.5px; color: var(--muted); }
+
+.tbl-title { font-weight: 700; font-size: 15.5px; margin: 28px 0 8px; }
+.tbl-wrap { overflow-x: auto; margin: 0 0 8px; }
+table.tbl { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.55; }
+.tbl th { text-align: left; font-weight: 600; color: var(--ink-2); border-bottom: 1px solid var(--axis); padding: 8px 10px; vertical-align: bottom; }
+.tbl td { border-bottom: 1px solid var(--grid); padding: 10px; vertical-align: top; }
+.tbl .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tbl th.num { text-align: right; }
+.tbl td.rowhead { font-weight: 600; }
+.tbl td.rowhead small { display: block; font-weight: 400; font-size: 12.5px; color: var(--muted); }
+.tbl tr.hl td { background: var(--tint); }
+.tbl-note { font-size: 13.5px; line-height: 1.6; color: var(--muted); margin: 0 0 20px; }
+
+.readbox { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px 6px; margin: 20px 0 24px; }
+.readbox .label { font-weight: 700; margin: 0 0 6px; }
+.readbox ul { margin: 0; padding-left: 1.15em; font-size: 15.5px; line-height: 1.7; }
+.readbox li { margin-bottom: 8px; }
+
+ul.props, ol.assume, ol.check { padding-left: 1.2em; }
+ul.props li, ol.assume li, ol.check li { margin-bottom: 12px; }
+
+/* Main chart */
+.viz-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 18px 14px; margin: 8px 0 28px; }
+.viz-title { font-weight: 700; font-size: 17px; line-height: 1.5; margin: 0 0 6px; }
+.viz-readout { font-size: 15px; line-height: 1.6; color: var(--ink-2); margin: 0 0 12px; min-height: 3.2em; }
+.arch-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 6px; }
+.arch-btns button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font: inherit; font-size: 14.5px; line-height: 1.2; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--page); color: var(--ink); cursor: pointer; }
+.arch-btns button:hover { border-color: var(--axis); }
+.arch-btns button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.arch-btns button[aria-pressed="true"] { border-color: var(--accent); background: var(--tint); font-weight: 600; }
+.arch-btns .ic { width: 14px; height: 14px; flex: none; }
+.arch-btns .ic path { fill: var(--dim); }
+.arch-btns button[aria-pressed="true"] .ic path { fill: var(--accent); }
+.dot-plot { position: relative; margin: 6px 0 0; }
+#dot-svg { display: block; width: 100%; font-family: var(--sans); }
+#dot-svg text { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+#dot-svg .t-name { fill: var(--ink); font-size: 14px; font-weight: 600; }
+#dot-svg .t-sub { fill: var(--muted); font-size: 12.5px; }
+#dot-svg .t-val { fill: var(--ink); font-size: 13.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+#dot-svg .t-grp { fill: var(--ink-2); font-size: 12.5px; font-weight: 600; }
+#dot-svg .t-tick { fill: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+#dot-svg .t-dir { fill: var(--muted); font-size: 12px; }
+#dot-svg .g-line { stroke: var(--grid); stroke-width: 1; }
+#dot-svg .z-line { stroke: var(--zero); stroke-width: 1.5; }
+#dot-svg .sep { stroke: var(--axis); stroke-width: 1; }
+#dot-svg .range { stroke: var(--axis); stroke-width: 2; stroke-linecap: round; }
+#dot-svg .mk { cursor: default; outline: none; }
+#dot-svg .mk .hit { fill: transparent; }
+#dot-svg .mk .shape { fill: var(--dim); stroke: var(--surface); stroke-width: 3; paint-order: stroke; stroke-linejoin: round; }
+#dot-svg .mk.on .shape { fill: var(--accent); }
+#dot-svg .mk .shape.hollow { fill: var(--surface); stroke: var(--dim); stroke-width: 2; }
+#dot-svg .mk.on .shape.hollow { stroke: var(--accent); }
+#dot-svg .mk:focus-visible .shape, #dot-svg .mk:hover .shape { stroke: var(--ink); stroke-width: 2; paint-order: normal; }
+.viz-tip { position: absolute; z-index: 2; pointer-events: none; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.10); padding: 8px 10px; font-size: 13px; line-height: 1.5; max-width: 230px; }
+.viz-tip .h { color: var(--ink-2); font-size: 12.5px; margin-bottom: 2px; }
+.viz-tip .v { display: block; font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.viz-tip .s { color: var(--ink-2); }
+.viz-tip .n { color: var(--muted); font-size: 12.5px; }
+details.viz-table { margin: 12px 0 8px; font-size: 14px; }
+details.viz-table summary { cursor: pointer; color: var(--accent-ink); min-height: 32px; }
+details.viz-table table { margin-top: 6px; font-size: 14px; }
+details.viz-table .tbl th, details.viz-table .tbl td { padding: 7px 6px; }
+figcaption, .cap { font-size: 13.5px; line-height: 1.6; color: var(--muted); }
+
+/* Five team structures */
+.arch-list { margin: 16px 0 6px; border-top: 1px solid var(--grid); }
+.arch { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: start; padding: 14px 0; border-bottom: 1px solid var(--grid); }
+.arch-svg { width: 96px; height: 64px; display: block; }
+.arch-svg .e { stroke: var(--axis); stroke-width: 1.6; fill: none; stroke-linecap: round; }
+.arch-svg .n { fill: var(--ink-2); stroke: var(--surface); stroke-width: 2; }
+.arch-svg .o { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+.arch-svg .agg { fill: var(--surface); stroke: var(--ink-2); stroke-width: 1.6; }
+.arch-name { font-weight: 700; margin: 0 0 2px; }
+.arch-text p { margin: 0 0 4px; font-size: 15.5px; line-height: 1.65; }
+.arch-text .k { font-size: 14px; color: var(--ink-2); }
+.arch-text .k b { font-weight: 600; color: var(--muted); margin-right: 6px; }
+
+ol.refs { padding-left: 1.4em; }
+ol.refs li { font-size: 14.5px; line-height: 1.65; margin-bottom: 8px; }
+footer.site { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 16px; font-size: 13px; line-height: 1.6; color: var(--muted); }
+
+@media (max-width: 600px) {
+  body { font-size: 16.5px; }
+  header.hero { padding-top: 40px; }
+  .dek { font-size: 17.5px; }
+  h2 { font-size: 22px; margin-top: 48px; }
+  nav.toc ol { columns: 1; }
+  .viz-card { padding: 14px 12px 12px; }
+  .arch-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .arch-btns button { justify-content: center; padding: 8px 10px; font-size: 14px; }
+  details.viz-table .tbl { font-size: 13px; }
+  details.viz-table .tbl th, details.viz-table .tbl td { padding: 6px 4px; }
+  table.tbl { font-size: 14px; }
+  .tbl th, .tbl td { padding: 8px 6px; }
+  .arch { grid-template-columns: 76px minmax(0, 1fr); gap: 12px; }
+  .arch-svg { width: 76px; height: 51px; }
+  blockquote.pull p { font-size: 19px; }
+  .stack thead { display: none; }
+  .stack tr { display: grid; padding: 10px 0; border-bottom: 1px solid var(--grid); }
+  .tbl.stack td { display: grid; grid-template-columns: 6.2em minmax(0, 1fr); gap: 10px; align-items: baseline; border: 0; padding: 3px 0; text-align: left; white-space: normal; }
+  .tbl.stack td::before { content: attr(data-l); color: var(--muted); font-weight: 600; font-size: 13px; }
+}
+@media (max-width: 400px) {
+  table.tbl { font-size: 13px; }
+  .tbl th, .tbl td { padding: 7px 4px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #dot-svg .mk .shape { transition: fill 0.2s ease; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<header class="hero">
+  <p class="kicker">AIEconLab · AI 조직의 경제학 (하)</p>
+  <h1>나눌 수 있는 일,<br>이어 가야 하는 일</h1>
+  <p class="dek">AI 에이전트를 여럿 붙이면 일을 더 잘할까요. 구글 리서치·구글 딥마인드·MIT 연구진이 260가지 구성을 같은 조건에서 비교했습니다. 결과를 가른 것은 에이전트 수가 아니라 일이 나뉘는 방식과 팀을 짠 방식이었습니다.</p>
+  <p class="series"><a href="/post/ai-organization-1/">상편</a>에서는 AI가 기업을 키울지가 AI끼리 손발을 맞추는 조정 능력에 달려 있다는 이론 「Organizing Intelligence」를 읽었습니다. 하편에서는 그 이론이 근거로 인용한 실험을 직접 읽습니다. 이 글만 읽어도 이해할 수 있습니다.</p>
+  <p class="meta">기준: Kim et al., “Towards a Science of Scaling Agent Systems,” arXiv:2512.08296 v3 (2026년 4월 8일 판)</p>
+</header>
+
+<figure class="viz-card" id="fig-main">
+  <p class="viz-title">에이전트 팀의 성과는 과제에 따라 단일 에이전트보다 81% 높거나 70% 낮았다</p>
+  <p class="viz-readout" id="dot-readout" aria-live="polite">중앙집중형: 6개 과제 중 2개에서 단일 에이전트보다 높았습니다. 가장 좋은 과제는 금융 분석(+80.8%), 가장 나쁜 과제는 제작 계획(−50.3%)입니다.</p>
+  <div class="arch-btns" id="arch-btns" role="group" aria-label="강조할 팀 구조">
+    <button type="button" data-arch="ind" aria-pressed="false"><svg class="ic" viewBox="-8 -8 16 16" aria-hidden="true"><path d="M0,-7.2L6.6,4.8L-6.6,4.8Z"/></svg>독립형</button>
+    <button type="button" data-arch="cen" aria-pressed="true"><svg class="ic" viewBox="-8 -8 16 16" aria-hidden="true"><path d="M-5.6,-5.6H5.6V5.6H-5.6Z"/></svg>중앙집중형</button>
+    <button type="button" data-arch="dec" aria-pressed="false"><svg class="ic" viewBox="-8 -8 16 16" aria-hidden="true"><path d="M0,-7.4L7.4,0L0,7.4L-7.4,0Z"/></svg>분산형</button>
+    <button type="button" data-arch="hyb" aria-pressed="false"><svg class="ic" viewBox="-8 -8 16 16" aria-hidden="true"><path d="M0,-7.8L1.9,-2.6L7.4,-2.4L3.1,1L4.6,6.3L0,3.2L-4.6,6.3L-3.1,1L-7.4,-2.4L-1.9,-2.6Z"/></svg>혼합형</button>
+  </div>
+  <div class="dot-plot" id="dot-plot">
+    <svg id="dot-svg" role="img" aria-label="과제 6개에서 팀 구조 4가지가 단일 에이전트 대비 얼마나 높거나 낮았는지 보여 주는 점 그림. 아래 표로 보기에 같은 값이 있습니다."></svg>
+    <div class="viz-tip" id="dot-tip" hidden></div>
+  </div>
+  <details class="viz-table">
+    <summary>표로 보기</summary>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>과제</th><th class="num">단일</th><th class="num">독립</th><th class="num">중앙</th><th class="num">분산</th><th class="num">혼합</th></tr></thead>
+        <tbody>
+          <tr><td class="rowhead">웹 정보 찾기</td><td class="num">0.318</td><td class="num">−35</td><td class="num">+0.2</td><td class="num">+9.2</td><td class="num">—</td></tr>
+          <tr><td class="rowhead">터미널 작업</td><td class="num">0.344</td><td class="num">+1.7</td><td class="num">−19.2</td><td class="num">−6.4†</td><td class="num">−14.5†</td></tr>
+          <tr><td class="rowhead">금융 분석</td><td class="num">0.349</td><td class="num">≈+57</td><td class="num">+80.8</td><td class="num">+74.5</td><td class="num">+73.1</td></tr>
+          <tr><td class="rowhead">코드 수정</td><td class="num">0.522</td><td class="num">−14.9</td><td class="num">−3.1</td><td class="num">−5.4</td><td class="num">−2.1</td></tr>
+          <tr><td class="rowhead">제작 계획</td><td class="num">0.568</td><td class="num">−70.0</td><td class="num">−50.3</td><td class="num">−41.5</td><td class="num">−39.1</td></tr>
+          <tr><td class="rowhead">업무 도구</td><td class="num">0.629</td><td class="num">≈−11</td><td class="num">−1.2</td><td class="num">+5.6</td><td class="num">−1.2</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tbl-note">단일 열은 단일 에이전트의 모델 평균 정답률(0~1), 나머지는 단일 에이전트 대비 변화(%)입니다. ≈는 논문 그림 2 설명의 범위에서 읽은 근삿값, †는 논문 표 16의 모델별 점수로 이 글이 계산한 값, —는 논문 본문에 값이 없는 칸입니다.</p>
+  </details>
+  <figcaption>가로축은 단일 에이전트 점수 대비 상대 변화입니다. 금융 분석의 중앙집중형 +80.8%는 점수가 0.349에서 0.631로 올랐다는 뜻입니다. 과제는 단일 에이전트 점수 순으로 놓았고, 속이 빈 표시는 근삿값입니다. 혼합형의 웹 정보 찾기 값은 논문 본문에 없습니다. 출처: Kim et al. (2026) v3, 4.2절·그림 2·표 16.</figcaption>
+</figure>
+
+<aside class="summary" aria-label="핵심 요약">
+  <p class="label">핵심 요약</p>
+  <ul>
+    <li>여러 에이전트를 붙인 효과를 모두 평균하면 −0.3%로 사실상 0이지만, 과제에 따라 +81%에서 −70%까지 갈립니다. 서로 독립된 갈래로 나뉘는 금융 분석은 팀이 크게 앞섰고, 앞 단계의 판단을 이어받아야 하는 제작 계획은 모든 팀 구조가 혼자보다 못했습니다.</li>
+    <li>혼자서도 잘하는 일에는 팀이 덜 필요합니다. 단일 에이전트가 45% 안팎 이상을 맞히는 과제에서는 팀을 붙여도 얻는 것이 거의 없거나 손해였습니다.</li>
+    <li>에이전트 수 자체는 성과를 설명하지 못했고 대화량만 늘렸습니다. 같은 예산을 나눠 쓰면 대화 턴은 에이전트 수의 약 1.7제곱으로 늘고, 에이전트가 3~4개를 넘으면 각자 생각할 몫이 지나치게 얇아집니다.</li>
+    <li>결과를 검토하는 단계가 오류를 가릅니다. 답을 검토 없이 이어 붙이는 독립형은 오류 증폭 지표가 단일 에이전트의 17.2배, 조율자가 결과를 받아 검토하는 중앙집중형은 4.4배였습니다.</li>
+  </ul>
+</aside>
+
+<nav class="toc" aria-label="목차">
+  <p class="label">목차</p>
+  <ol>
+    <li><a href="#s1">많을수록 낫다는 믿음</a></li>
+    <li><a href="#s2">실험은 어떻게 짰나</a></li>
+    <li><a href="#s3">나뉘는 일과 맞물린 일</a></li>
+    <li><a href="#s4">혼자서도 잘하면 팀이 덜 필요하다</a></li>
+    <li><a href="#s5">대화가 일을 잡아먹는다</a></li>
+    <li><a href="#s6">누가 검수하느냐가 오류를 가른다</a></li>
+    <li><a href="#s7">상편의 이론과 이어 읽기</a></li>
+    <li><a href="#s8">읽을 때 붙잡아야 할 가정</a></li>
+    <li><a href="#s9">에이전트 수 대신 물어야 할 것</a></li>
+  </ol>
+</nav>
+
+<!-- 1 -->
+<h2 id="s1"><span class="num">1</span>많을수록 낫다는 믿음</h2>
+
+<p>에이전트를 많이 붙일수록 결과가 좋아진다는 믿음에는 근거가 있었습니다. 2024년 「More Agents Is All You Need」는 같은 질문에 여러 번 답하게 한 뒤 다수결로 고르기만 해도 에이전트 수에 따라 성능이 오른다고 보고했습니다. 여러 에이전트가 토론하면 혼자보다 낫다는 연구도 이어졌고, 에이전트 개수가 성능 지표처럼 쓰이기도 합니다.</p>
+
+<p>경제학에는 이 믿음의 양면이 모두 있습니다. 애덤 스미스(1776)는 핀 만드는 일을 18개 공정으로 나누자 10명이 하루 4만 8천 개를 만들었다고 썼습니다. 상편에서 본 프레더릭 브룩스(1975)는 반대쪽을 봤습니다. 늦어진 소프트웨어 프로젝트에 사람을 더하면 더 늦어진다는 것입니다. 사람이 <i>n</i>명이면 서로 맞춰야 할 소통 경로가 <i>n</i>(<i>n</i>−1)/2개로 늘기 때문입니다.</p>
+
+<p>게리 베커와 케빈 머피(1992)는 두 이야기를 저울 하나로 묶었습니다. 스미스는 시장 크기가 분업의 한계를 정한다고 봤지만, 베커와 머피는 전문화된 사람들을 맞물리게 하는 조정 비용이 그 한계를 더 자주 정한다고 주장했습니다. 분업으로 얻는 이득과 조정에 드는 비용이 만나는 곳에서 팀의 크기가 정해진다는 뜻입니다.</p>
+
+<p>「Towards a Science of Scaling Agent Systems」는 이 저울을 AI 에이전트로 직접 잽니다. 질문은 이렇습니다. 같은 계산 예산을 에이전트 하나에 몰아줄 때와 여러 에이전트에 나눠 줄 때, 어느 쪽이 일을 더 잘하는가.</p>
+
+<blockquote class="pull">
+  <p lang="en">“architecture-task alignment determines collaborative success.”</p>
+  <footer>Kim et al., 「Towards a Science of Scaling Agent Systems」 초록 (v3, 2026)</footer>
+</blockquote>
+
+<p>초록의 결론을 풀면, 협업의 성패는 팀 구조가 과제에 맞느냐가 정한다는 뜻입니다. 이 글은 그 결론이 어떤 실험에서 나왔는지, 경제학의 분업 이론으로 읽으면 무엇이 보이는지 따라갑니다.</p>
+
+<!-- 2 -->
+<h2 id="s2"><span class="num">2</span>실험은 어떻게 짰나</h2>
+
+<p>연구는 구글 리서치가 이끌고 구글 딥마인드와 MIT 연구진이 참여했습니다. 2025년 12월 9일 첫 판(v1)이 나왔고, 이 글은 2026년 4월 8일에 나온 셋째 판(v3)을 기준으로 합니다. 「Organizing Intelligence」(2026년 10월)보다 열 달 이상 앞선 논문이고, 그 논문은 이 논문의 2025년 판을 근거로 인용했습니다. 첫 판은 과제 4개, 구성 180개였고, 셋째 판은 코드 수정과 터미널 작업을 더해 과제 6개, 구성 260개로 늘렸습니다.</p>
+
+<p>연구진은 과제 6개, 팀 구조 5개, 모델 여러 개를 조합했습니다. 모델은 오픈AI(GPT-5 nano·mini·GPT-5), 구글(제미나이 2.0 플래시·2.5 플래시·2.5 프로), 앤트로픽(클로드 3.7 소네트·소네트 4·소네트 4.5)에서 성능이 다른 것을 셋씩 골랐습니다. 코드 수정과 터미널 작업에서는 모델 구성이 조금 다릅니다.</p>
+
+<p>모든 구성은 같은 과제 지시문, 같은 도구, 같은 계산 예산을 썼습니다. 예산은 시도 한 번에 추론 토큰 평균 약 4,800개입니다. 단일 에이전트는 이 예산으로 최대 10번 생각하고 행동하며, 팀의 에이전트는 각자 더 적은 횟수만 씁니다. 그러니 이 실험의 팀은 예산을 더 받은 팀이 아니라 같은 예산을 나눠 쓰는 팀입니다.</p>
+
+<h3>다섯 가지 팀 구조</h3>
+
+<p>팀은 대부분 에이전트 3개로 꾸렸습니다. 구조마다 누가 누구와 이야기하는지가 다릅니다.</p>
+
+<div class="arch-list" role="list">
+  <div class="arch" role="listitem">
+    <svg class="arch-svg" viewBox="0 0 96 64" aria-hidden="true">
+      <path class="e" d="M34.1 24 A16 16 0 1 1 34.1 40 M33.7 45 L34.1 40 L38.6 42.1"/>
+      <circle class="n" cx="48" cy="32" r="9"/>
+    </svg>
+    <div class="arch-text">
+      <p class="arch-name">단일 에이전트</p>
+      <p>한 에이전트가 처음부터 끝까지 혼자 합니다.</p>
+      <p class="k"><b>사람 조직이라면</b>한 사람이 맡아 끝내는 일</p>
+      <p class="k"><b>실험 설정</b>최대 10회 반복</p>
+    </div>
+  </div>
+  <div class="arch" role="listitem">
+    <svg class="arch-svg" viewBox="0 0 96 64" aria-hidden="true">
+      <path class="e" d="M20 16 L44 48 M48 16 L48 46 M76 16 L52 48"/>
+      <rect class="agg" x="42" y="46" width="12" height="12" rx="2"/>
+      <circle class="n" cx="20" cy="15" r="7"/><circle class="n" cx="48" cy="15" r="7"/><circle class="n" cx="76" cy="15" r="7"/>
+    </svg>
+    <div class="arch-text">
+      <p class="arch-name">독립형</p>
+      <p>에이전트 3개가 서로 연락 없이 각자 풀고, 마지막에 답을 이어 붙입니다. 다수결도 교차 검토도 없습니다.</p>
+      <p class="k"><b>사람 조직이라면</b>서로 모르는 세 사람의 보고서를 그대로 합본</p>
+      <p class="k"><b>실험 설정</b>에이전트 3개</p>
+    </div>
+  </div>
+  <div class="arch" role="listitem">
+    <svg class="arch-svg" viewBox="0 0 96 64" aria-hidden="true">
+      <path class="e" d="M48 14 L20 50 M48 14 L48 50 M48 14 L76 50"/>
+      <circle class="n" cx="20" cy="50" r="7"/><circle class="n" cx="48" cy="50" r="7"/><circle class="n" cx="76" cy="50" r="7"/>
+      <circle class="o" cx="48" cy="14" r="8.5"/>
+    </svg>
+    <div class="arch-text">
+      <p class="arch-name">중앙집중형</p>
+      <p>조율자 하나가 하위 에이전트 3개에게 일을 나눠 주고, 결과를 받아 종합합니다.</p>
+      <p class="k"><b>사람 조직이라면</b>팀장이 일을 나눠 주고 검토하는 팀</p>
+      <p class="k"><b>실험 설정</b>하위 에이전트 3개와 조율자 1개, 최대 5라운드</p>
+    </div>
+  </div>
+  <div class="arch" role="listitem">
+    <svg class="arch-svg" viewBox="0 0 96 64" aria-hidden="true">
+      <path class="e" d="M48 13 L22 50 M48 13 L74 50 M22 50 L74 50"/>
+      <circle class="n" cx="48" cy="13" r="7"/><circle class="n" cx="22" cy="50" r="7"/><circle class="n" cx="74" cy="50" r="7"/>
+    </svg>
+    <div class="arch-text">
+      <p class="arch-name">분산형</p>
+      <p>에이전트 3개가 서로 의견을 주고받으며 토론해 합의합니다.</p>
+      <p class="k"><b>사람 조직이라면</b>팀장 없이 회의로 정하는 팀</p>
+      <p class="k"><b>실험 설정</b>에이전트 3개, 토론 3라운드</p>
+    </div>
+  </div>
+  <div class="arch" role="listitem">
+    <svg class="arch-svg" viewBox="0 0 96 64" aria-hidden="true">
+      <path class="e" d="M48 12 L20 48 M48 12 L48 48 M48 12 L76 48 M20 48 Q34 62 48 48 M48 48 Q62 62 76 48"/>
+      <circle class="n" cx="20" cy="48" r="7"/><circle class="n" cx="48" cy="48" r="7"/><circle class="n" cx="76" cy="48" r="7"/>
+      <circle class="o" cx="48" cy="12" r="8.5"/>
+    </svg>
+    <div class="arch-text">
+      <p class="arch-name">혼합형</p>
+      <p>중앙집중형에 팀원끼리 직접 주고받는 단계를 더했습니다.</p>
+      <p class="k"><b>사람 조직이라면</b>팀장도 있고 팀원끼리 회의도 하는 팀</p>
+      <p class="k"><b>실험 설정</b>조율자와 팀원 간 소통 단계(세부 횟수는 논문에 없음)</p>
+    </div>
+  </div>
+</div>
+<p class="tbl-note">파란 점은 조율자, 네모는 답을 이어 붙이는 단계입니다. 사람 조직 비유는 이 글이 붙였습니다. 출처: 논문 3.1절, 부록 E.</p>
+
+<h3>여섯 과제</h3>
+
+<div class="tbl-wrap">
+<table class="tbl stack">
+  <thead><tr><th>과제</th><th>무엇을 하나</th><th class="num">단일 점수</th><th class="num">문항</th></tr></thead>
+  <tbody>
+    <tr><td class="rowhead" data-l="과제"><span>웹 정보 찾기<small>BrowseComp-Plus</small></span></td><td data-l="내용">여러 웹사이트를 뒤져 답을 찾음</td><td class="num" data-l="단일 점수">0.318</td><td class="num" data-l="문항">100</td></tr>
+    <tr><td class="rowhead" data-l="과제"><span>터미널 작업<small>Terminal-Bench</small></span></td><td data-l="내용">명령줄로 시스템 관리·보안·ML 작업을 처리함</td><td class="num" data-l="단일 점수">0.344</td><td class="num" data-l="문항">20</td></tr>
+    <tr><td class="rowhead" data-l="과제"><span>금융 분석<small>Finance-Agent</small></span></td><td data-l="내용">신입 애널리스트 수준의 재무 분석</td><td class="num" data-l="단일 점수">0.349</td><td class="num" data-l="문항">50</td></tr>
+    <tr><td class="rowhead" data-l="과제"><span>코드 수정<small>SWE-bench Verified</small></span></td><td data-l="내용">깃허브 이슈를 고치는 코드 작성</td><td class="num" data-l="단일 점수">0.522</td><td class="num" data-l="문항">20</td></tr>
+    <tr><td class="rowhead" data-l="과제"><span>제작 계획<small>PlanCraft</small></span></td><td data-l="내용">마인크래프트에서 아이템을 만드는 순서를 계획함</td><td class="num" data-l="단일 점수">0.568</td><td class="num" data-l="문항">100</td></tr>
+    <tr><td class="rowhead" data-l="과제"><span>업무 도구<small>WorkBench</small></span></td><td data-l="내용">일상 사무를 처리하도록 알맞은 업무 도구를 골라 씀</td><td class="num" data-l="단일 점수">0.629</td><td class="num" data-l="문항">100</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="tbl-note">단일 점수는 단일 에이전트의 모델 평균 정답률(0~1)입니다. 출처: 논문 표 1, 4.2절, 부록 E·F.</p>
+
+<aside class="readbox" aria-label="숫자 읽는 법">
+  <p class="label">숫자 읽는 법</p>
+  <ul>
+    <li>이 글의 퍼센트는 대부분 단일 에이전트 점수 대비 상대 변화입니다. 금융 분석의 +80.8%는 점수가 0.349에서 0.631로 올랐다는 뜻으로, 100문제로 치면 35개 맞히던 일을 63개 맞힌 셈입니다.</li>
+    <li>제작 계획의 −70.0%는 단일 에이전트가 100문제 중 57개를 맞힐 때 독립형 팀이 17개를 맞혔다는 뜻입니다.</li>
+    <li>점수는 모델 9개 안팎의 평균입니다. 같은 과제와 같은 구조라도 모델에 따라 효과가 크게 다릅니다.</li>
+    <li>코드 수정과 터미널 작업은 20문항씩이라 오차가 큽니다. 모델 하나의 점수에 붙은 95% 신뢰구간이 ±20%포인트 안팎입니다.</li>
+    <li>오류 증폭 지표는 단일 에이전트를 1로 놓은 상대값입니다. 논문은 실행 기록을 분석해 쟀다고만 밝혀서, 크기보다 구조 사이의 순서로 읽는 편이 안전합니다.</li>
+  </ul>
+</aside>
+
+<!-- 3 -->
+<h2 id="s3"><span class="num">3</span>나뉘는 일과 맞물린 일</h2>
+
+<p>여러 에이전트가 단일 에이전트보다 나은지는 평균으로 답할 수 없습니다. 과제와 구조의 모든 조합을 평균하면 변화는 −0.3%로 사실상 0이지만, 표준편차는 37.5%포인트입니다. <a href="#fig-main">맨 위 그림</a>처럼 결과는 과제마다 정반대로 갈립니다.</p>
+
+<p><strong>금융 분석</strong>에서는 네 구조 모두 단일 에이전트보다 57~81% 높았습니다. 중앙집중형이 +80.8%로 가장 높았고, 분산형 +74.5%, 혼합형 +73.1%가 뒤를 이었습니다. 연구진은 금융 분석이 매출, 비용, 시장 요인처럼 따로 분석할 수 있는 갈래로 나뉘기 때문이라고 설명합니다. 혼자 하면 갈래를 하나씩 차례로 살펴야 하지만, 팀은 나눠서 동시에 봅니다.</p>
+
+<p><strong>제작 계획</strong>에서는 네 구조 모두 39~70% 낮았습니다. 혼합형 −39.1%, 분산형 −41.5%, 중앙집중형 −50.3%, 독립형 −70.0%입니다. 단일 에이전트는 이 계획을 짧고 곧은 경로로 풀 수 있는데, 팀은 서로 겹치는 하위 과제로 쪼개고 이를 조율하느라 예산을 써 버립니다. 정작 생각하는 데 쓸 몫이 모자라게 됩니다.</p>
+
+<p>나머지 과제는 그 사이에 있습니다. 웹 정보 찾기에서는 분산형만 +9.2%로 뚜렷하게 나았고 독립형은 −35%였습니다. 코드 수정에서는 네 구조 모두 2~15% 낮았습니다. 터미널 작업에서는 독립형이 +1.7%로 비슷했고 중앙집중형은 −19.2%였는데, 연구진은 쓸 수 있는 도구가 두 개뿐이라 조율자가 나눠 줄 일이 적었다고 봅니다. 업무 도구에서는 분산형이 +5.6%였고 나머지는 비슷하거나 낮았습니다.</p>
+
+<h3>복잡한 일보다 맞물린 일이 어렵다</h3>
+
+<p>팀의 성패를 가른 것은 과제가 얼마나 복잡한지가 아니라 단계가 서로 얼마나 맞물려 있는지였습니다. 연구진이 잰 과제 복잡도는 웹 정보 찾기(0.839)가 가장 높고 업무 도구(0.000)가 가장 낮았지만, 팀의 효과는 이 순서를 따르지 않았습니다. 팀원이 조정으로 얻은 정보량과 성과의 상관도 금융 분석에서는 0.71로 강했고 제작 계획에서는 0.18로 약했습니다. 금융 분석에서는 팀원이 가져온 정보가 바로 점수가 됐고, 제작 계획에서는 그렇지 않았다는 뜻입니다.</p>
+
+<h3>핀 공장도 순서대로 일했다</h3>
+
+<p>여기에 이 글의 해석을 하나 보탭니다. 스미스의 핀 공장도 철사를 펴고, 자르고, 끝을 가는 순서대로 일했습니다. 그런데도 분업이 통한 이유는 반쯤 만든 핀이 다음 사람에게 필요한 정보를 모두 담고 있었기 때문입니다. 다음 사람은 앞사람이 왜 그렇게 했는지 몰라도 됩니다.</p>
+
+<p>계획 과제에서 다음 에이전트에게 넘어가는 것은 몇 줄짜리 메시지입니다. 앞 에이전트가 어떤 선택지를 버렸고 왜 그 길을 골랐는지는 넘어가지 않습니다. 그래서 ‘순서대로 하는 일이냐, 동시에 하는 일이냐’보다 ‘넘겨주는 결과물이 다음 단계에 필요한 맥락을 다 담느냐’로 보면 결과가 더 잘 설명됩니다. 금융 분석의 갈래별 분석 결과는 그 자체로 완결된 결과물이고, 계획의 중간 단계는 그렇지 않습니다.</p>
+
+<p>단계가 이어진 일에서는 상편에서 본 크레머의 O링 이론(1993)처럼 각 단계의 품질이 곱해집니다. 인수인계 한 번에 맥락의 90%만 제대로 넘어가도, 다섯 번 넘기면 59%만 남습니다(0.9<sup>5</sup>, 이 글의 단순 계산).</p>
+
+<!-- 4 -->
+<h2 id="s4"><span class="num">4</span>혼자서도 잘하면 팀이 덜 필요하다</h2>
+
+<p>단일 에이전트의 실력이 높을수록 팀을 붙여 얻는 것이 줄었습니다. 연구진은 이 ‘능력 포화(capability saturation)’를 가장 견고하게 나타난 결과로 꼽습니다.</p>
+
+<p>예측 모형에서 ‘단일 에이전트 점수 × 에이전트 수(로그)’ 항의 계수는 −0.236(p = 0.004)입니다. 단일 에이전트가 이미 잘하는 과제일수록 에이전트를 늘린 효과가 작아지거나 마이너스가 된다는 뜻입니다. 연구진은 그 경계를 단일 에이전트 점수 약 45%로 봅니다. 그 아래에서는 일을 나눠 동시에 푸는 이득이 크고, 그 위에서는 조정 비용이 이득을 넘기 쉽습니다.</p>
+
+<p>맨 위 그림을 단일 에이전트 점수 순으로 놓은 이유가 여기 있습니다. 단일 점수가 50%를 넘는 세 과제(코드 수정, 제작 계획, 업무 도구)에서는 어떤 구조도 +6%를 넘지 못했습니다. 큰 이득은 단일 점수가 35% 안팎인 금융 분석에서만 나왔습니다. 다만 45% 경계는 모델과 과제의 조합마다 적용되는 값이라, 과제 평균으로 나눈 그림은 근사입니다.</p>
+
+<p class="tbl-title">가장 강한 모델에서 최고 팀 구조와 단일 에이전트 비교</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>모델 계열</th><th>가장 강한 모델</th><th class="num">지능 지수</th><th class="num">최고 팀 구조</th></tr></thead>
+  <tbody>
+    <tr><td class="rowhead">오픈AI</td><td>GPT-5</td><td class="num">71</td><td class="num">+12.3%</td></tr>
+    <tr><td class="rowhead">구글</td><td>제미나이 2.5 프로</td><td class="num">65</td><td class="num">−4.6%</td></tr>
+    <tr><td class="rowhead">앤트로픽</td><td>클로드 소네트 4.5</td><td class="num">55</td><td class="num">−7.2%</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="tbl-note">지능 지수는 아티피셜 애널리시스(Artificial Analysis)의 종합 지수입니다. 최고 팀 구조 열은 같은 모델에서 가장 좋은 팀 구조의 벤치마크 평균 성능을 단일 에이전트와 비교한 값입니다. 출처: 논문 그림 1, 부록 A.</p>
+
+<p>모델 계열마다 결과가 달랐습니다. 오픈AI와 구글의 약한 모델(GPT-5 nano, 제미나이 2.0 플래시)에서는 팀이 단일 에이전트를 크게 앞섰지만, 구글은 가장 강한 모델에서 순서가 뒤집혔습니다. 클로드는 세 모델 모두에서 단일 에이전트가 가장 높았습니다. 가장 강한 모델에서도 팀이 앞선 계열은 오픈AI뿐입니다.</p>
+
+<p>경제학으로 읽으면 개인의 실력과 팀원 수가 서로를 대신하는 관계입니다. 혼자 처리할 수 있는 사람에게 팀원을 붙이면 조정할 일만 늘어납니다. 실무에 주는 함의도 분명합니다. 지금 여러 에이전트로 짠 시스템이 다음 세대 모델에서는 단일 에이전트보다 못할 수 있으므로, 모델을 바꿀 때마다 구조도 다시 시험해야 합니다.</p>
+
+<!-- 5 -->
+<h2 id="s5"><span class="num">5</span>대화가 일을 잡아먹는다</h2>
+
+<p>팀은 같은 과제를 푸는 데 대화 턴을 훨씬 많이 썼습니다. 원래 과제 4개를 기준으로, 단일 에이전트는 과제 하나를 푸는 데 평균 7.2턴을 썼습니다. 독립형은 11.4턴, 분산형은 26.1턴, 중앙집중형은 27.7턴, 혼합형은 44.3턴을 썼습니다. 혼합형은 단일 에이전트의 6.2배입니다.</p>
+
+<p class="tbl-title">다섯 구조의 점수와 비용</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>구조</th><th class="num">평균 점수</th><th class="num">대화 턴</th><th class="num">단일 대비</th><th class="num">오류 증폭</th></tr></thead>
+  <tbody>
+    <tr><td class="rowhead">단일 에이전트</td><td class="num">0.466</td><td class="num">7.2</td><td class="num">1.0배</td><td class="num">1.0</td></tr>
+    <tr><td class="rowhead">독립형</td><td class="num">0.370</td><td class="num">11.4</td><td class="num">1.6배</td><td class="num">17.2</td></tr>
+    <tr><td class="rowhead">분산형</td><td class="num">0.477</td><td class="num">26.1</td><td class="num">3.6배</td><td class="num">7.8</td></tr>
+    <tr><td class="rowhead">중앙집중형</td><td class="num">0.463</td><td class="num">27.7</td><td class="num">3.8배</td><td class="num">4.4</td></tr>
+    <tr><td class="rowhead">혼합형</td><td class="num">0.452</td><td class="num">44.3</td><td class="num">6.2배</td><td class="num">5.1</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="tbl-note">원래 과제 4개(구성 180개) 기준, 논문 표 5. 대화 턴은 과제 하나를 푸는 동안의 평균 턴 수입니다.</p>
+
+<p>평균 점수만 보면 분산형·중앙집중형·혼합형은 단일 에이전트와 비슷합니다(0.45~0.48 대 0.466). 같은 점수를 내는 데 대화를 3.6~6.2배 쓴 셈입니다. 연구진이 정의한 효율(점수를 상대 턴 수로 나눈 값)은 단일 에이전트 0.466에서 혼합형 0.074로 떨어집니다.</p>
+
+<h3>에이전트 수는 성과를 설명하지 못했다</h3>
+
+<p>예측 모형에서 에이전트 수 자체의 계수는 0.040(p = 0.487)으로 통계적으로 의미가 없었습니다. 에이전트 수는 성과를 올리지 못했지만 대화량은 확실히 늘렸습니다. 연구진이 추정한 식에 따르면 대화 턴은 에이전트 수의 약 1.72제곱으로 늘어납니다(턴 = 2.72 × (<i>n</i> + 0.5)<sup>1.724</sup>, R² = 0.974). 브룩스의 소통 경로 <i>n</i>(<i>n</i>−1)/2보다는 느리지만, 에이전트 수보다는 훨씬 빠릅니다.</p>
+
+<p class="tbl-title">에이전트 수에 따른 대화 턴과 1개당 예산</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th class="num">에이전트 수</th><th class="num">대화 턴</th><th class="num">소통 경로</th><th class="num">1개당 예산(토큰)</th></tr></thead>
+  <tbody>
+    <tr><td class="num">1</td><td class="num">5.5</td><td class="num">0</td><td class="num">4,800</td></tr>
+    <tr><td class="num">3</td><td class="num">23.6</td><td class="num">3</td><td class="num">1,600</td></tr>
+    <tr><td class="num">5</td><td class="num">51.4</td><td class="num">10</td><td class="num">960</td></tr>
+    <tr><td class="num">7</td><td class="num">87.7</td><td class="num">21</td><td class="num">686</td></tr>
+    <tr><td class="num">9</td><td class="num">131.9</td><td class="num">36</td><td class="num">533</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="tbl-note">대화 턴은 논문 4.4절의 식으로, 1개당 예산은 평균 예산 4,800토큰을 에이전트 수로 나눠 이 글이 계산했습니다. 실제로는 조율과 대화에도 예산이 들어 각자 생각하는 몫은 더 작습니다.</p>
+
+<p>연구진은 같은 예산에서 에이전트가 3~4개를 넘으면 각자 생각할 몫이 지나치게 얇아진다고 씁니다. 에이전트 수를 1·3·5·7·9개로 바꾼 추가 실험에서도 제미나이 2.0 플래시는 7개에서 정점을 찍은 뒤 떨어졌고, 제미나이 2.5 프로의 중앙집중형은 5개를 넘자 이득이 줄었습니다. 이 식을 실험 범위 밖인 20개로 늘리면 약 500턴이 나옵니다. 외삽이라 숫자 자체보다 에이전트 수보다 훨씬 빨리 늘어난다는 방향만 읽어야 합니다.</p>
+
+<h3>도구가 많을수록 조정 비용이 커진다</h3>
+
+<p>도구를 많이 쓰는 과제일수록 팀의 효율이 떨어졌습니다(효율 × 도구 수 계수 −0.096, p = 0.002). 도구가 4개 이하인 과제에서는 이 효과가 거의 없었습니다. 연구진은 예산이 고정된 상태에서 도구가 많은 과제일수록 팀이 조정 비용을 더 크게 치른다고 해석합니다. 다만 첫 판에서 강했던 ‘조정 오버헤드 × 도구 수’ 효과는 과제를 6개로 늘린 셋째 판에서 유의성을 잃었습니다(p = 0.211).</p>
+
+<!-- 6 -->
+<h2 id="s6"><span class="num">6</span>누가 검수하느냐가 오류를 가른다</h2>
+
+<p>같은 에이전트 3개라도 결과를 검토하는 단계가 있느냐에 따라 오류가 퍼지는 정도가 크게 달랐습니다. 단일 에이전트를 1로 놓은 오류 증폭 지표는 독립형 17.2, 분산형 7.8, 혼합형 5.1, 중앙집중형 4.4였습니다. 구글 리서치 블로그는 중앙집중형의 조율자가 오류가 퍼지기 전에 걸러 내는 ‘검증 병목(validation bottleneck)’ 역할을 한다고 설명합니다.</p>
+
+<p>최종 답의 사실 오류율로 봐도 방향이 같습니다. 에이전트끼리 결과를 주고받는 구조는 단일 에이전트보다 사실 오류를 평균 22.7% 줄였고, 답이 숫자라 확인하기 쉬운 금융 분석에서는 31.4%까지 줄였습니다. 서로 확인하는 장치가 없는 독립형은 오히려 오류를 4.6% 늘렸습니다. 두 지표는 보는 곳이 다릅니다. 오류 증폭은 실행 기록 전체에서, 사실 오류율은 최종 답에서 잽니다. 그래도 두 지표 모두 검토 장치가 없는 독립형이 가장 나쁘다는 점은 같습니다.</p>
+
+<h3>위계와 폴리아키</h3>
+
+<p>라즈 사(Raaj Sah)와 조지프 스티글리츠(1986)는 판단력이 같은 사람들이라도 조직을 어떻게 엮느냐에 따라 오류가 다르게 쌓인다는 것을 보였습니다. 여러 사람 중 한 명만 승인해도 사업이 통과하는 폴리아키는 나쁜 사업을 더 많이 통과시키고, 여러 단계의 승인을 거쳐야 하는 위계는 좋은 사업을 더 많이 놓칩니다.</p>
+
+<p>독립형은 폴리아키와 닮았습니다. 각자의 답을 걸러 내지 않고 합치므로 한 에이전트의 실수가 그대로 최종 답에 들어갑니다. 중앙집중형은 조율자가 한 번 더 거른다는 점에서 위계와 닮았습니다. 위계에 비용이 따르듯 중앙집중형도 대화 턴이 단일 에이전트의 3.8배였고, 제작 계획에서는 −50.3%였습니다. 다만 사·스티글리츠 모형은 승인과 거절이라는 두 가지 판단을 다루고 에이전트의 출력은 긴 글이라, 대응이 정확하지는 않습니다.</p>
+
+<h3>사람을 AI로 바꿔도 남는 비용</h3>
+
+<p>사람 팀의 조정 비용에는 유인 문제가 섞여 있습니다. 아먼 알치안과 해럴드 뎀세츠(1972)가 팀 생산에 감독자가 필요하다고 본 이유도, 각자의 기여를 가려내기 어려우면 누군가 게으름을 피우기 때문이었습니다. AI 에이전트는 게으름을 피우지 않고 성과급을 두고 다투지도 않습니다. 그런데도 이 실험에서 조정 비용은 크게 남았습니다.</p>
+
+<p>남은 것은 정보 비용입니다. 한 에이전트의 맥락이 몇 줄 메시지로 압축되면서 새고, 그 메시지를 주고받는 데 예산이 듭니다. 사람을 AI로 바꾸면 유인 비용은 사라질 수 있지만 정보 비용은 사라지지 않습니다. 이 실험은 그 남는 비용을 통제된 조건에서 잰 셈입니다.</p>
+
+<!-- 7 -->
+<h2 id="s7"><span class="num">7</span>상편의 이론과 이어 읽기</h2>
+
+<p>상편에서 읽은 「Organizing Intelligence」와 이 논문은 같은 질문을 이론과 실험으로 다룹니다. 발표는 이 실험이 먼저입니다. 이마스·코·레그(2026)는 AI가 기업을 키울지가 AI끼리 손발을 맞추는 조정 능력에 달려 있다고 봤고, ‘AI의 조정은 아직 문턱 아래’라는 근거로 이 논문의 2025년 판을 인용했습니다. 그 논문 7.2절의 ‘다중 에이전트 오류 최대 17.2배 증폭’이 바로 이 논문의 숫자이고, 셋째 판에서도 그대로입니다.</p>
+
+<ul class="props">
+  <li><strong>같은 점: 능력과 조정은 다른 축이다.</strong> 「Organizing Intelligence」에서 개인 능력은 생산 수준만 올리고, 기업 규모는 조정 점수가 정합니다. 이 실험에서도 모델이 똑똑해진다고 팀의 이득이 커지지 않았습니다. 실험 결과는 이보다 강해서, 능력이 오르면 팀의 이득이 오히려 줄어드는 대체 관계까지 나타났습니다.</li>
+  <li><strong>같은 점: 지금 AI 팀이 커질 수 있는 상한은 낮다.</strong> 같은 예산에서 에이전트 3~4개를 넘으면 각자 생각할 몫이 얇아지고, 제미나이 2.0 플래시도 7개에서 정점을 찍었습니다. 「Organizing Intelligence」의 네 국면으로 보면, 개인 능력은 오르지만 조정은 문턱 아래인 ‘초능력 AI’ 쪽 증거입니다. 기업은 더 생산적이 되지만 커지지는 않는 국면입니다.</li>
+  <li><strong>다른 점: 실험의 ‘조정’은 모델 하나의 성질이 아니다.</strong> 이 실험의 조정 효과는 팀 구조, 과제, 예산이 함께 만든 결과입니다. 「Organizing Intelligence」의 조정 점수와 일대일로 대응하지 않습니다. 상편에서 본 조정 지수 추정치 0.48~0.68과도 바로 견줄 수 없습니다. 그 값은 에이전트를 늘릴 때 산출이 얼마나 늘어나는지를 나타내고, 이 실험은 전체 예산을 묶어 둔 채 정답률을 쟀습니다.</li>
+  <li><strong>다른 점: 모자이크 지능은 아직 확인되지 않았다.</strong> 「Organizing Intelligence」는 강점이 다른 사람끼리 섞으면 서로의 빈틈을 메운다고 봤습니다. 이 실험에서는 성능이 다른 모델을 섞은 팀을 13개 구성으로 시험했습니다. 웹 정보 찾기에서 중앙집중형 혼합 팀은 모두 강한 모델로만 짠 팀보다 0.01~0.20 낮았고, 분산형에서는 GPT-5 둘과 GPT-5 nano 하나를 섞은 팀이 0.06 높았습니다. 다만 강점이 다른 조합이 아니라 같은 계열의 강약 조합이라, 모자이크 가설을 직접 시험한 것은 아닙니다.</li>
+</ul>
+
+<p>「Organizing Intelligence」의 저자들은 같은 AI 복제본을 늘릴 때 산출이 어떻게 늘어나는지 재는 벤치마크가 필요하다고 제안했습니다. 이 논문의 에이전트 수 실험과 대화 턴 식은 그 제안보다 먼저 나온 비슷한 측정입니다. 다만 예산을 고정했으므로, 복제본마다 연산 비용을 따로 치르는 「Organizing Intelligence」의 설정과는 다릅니다. 비용을 따로 치르는 조건에서 복제본을 늘려 보는 실험이 두 논문을 잇는 다음 질문입니다.</p>
+
+<!-- 8 -->
+<h2 id="s8"><span class="num">8</span>읽을 때 붙잡아야 할 가정</h2>
+
+<ol class="assume">
+  <li><strong>같은 예산을 나누는 실험입니다.</strong> 실무에서 에이전트를 20개 돌리면 보통 예산도 늘어납니다. 이 논문은 돈을 더 쓰면 나아지는지가 아니라, 같은 돈을 어떻게 나눌지에 답합니다.</li>
+  <li><strong>팀은 대부분 에이전트 3개입니다.</strong> 에이전트 수 실험은 9개까지, 모델 두 개로만 했습니다. 프롬프트도 모델별로 맞추지 않았습니다.</li>
+  <li><strong>독립형은 다수결 없이 답을 이어 붙입니다.</strong> 「More Agents Is All You Need」의 다수결 방식과 다르므로, 독립형의 부진을 그 연구에 대한 반박으로 읽으면 안 됩니다.</li>
+  <li><strong>‘법칙’이라 부르기엔 아직 흔들립니다.</strong> 예측 모형의 교차검증 R²는 0.373으로, 성과 차이의 약 3분의 1만 설명합니다. 과제를 4개에서 6개로 늘리자 R²가 0.513에서 0.373으로 떨어졌고, 일부 효과는 유의성을 잃었습니다. 셋째 판 초록도 첫 판보다 ‘그런 경향이 있다’, ‘그렇게 보인다’처럼 조심스럽게 씁니다.</li>
+  <li><strong>과제 묶음이 6개뿐입니다.</strong> 연구진도 과제 수준의 변수는 기술적 패턴으로만 읽으라고 적었습니다. 코드 수정과 터미널 작업은 20문항짜리 표본입니다.</li>
+  <li><strong>87%는 다섯 구조 중 하나를 고르는 정확도입니다.</strong> 학습에 쓰지 않은 구성에서 가장 좋은 구조를 맞힌 비율로, 무작위로 고르면 20%, 모델 능력만 보고 고르면 54%입니다. 학습 범위 밖의 새 모델(GPT-5.2, 제미나이 3.0 프로·플래시)에서는 평균 절대오차가 0.077이었고, 발견 5개를 새 모델 3개에서 확인한 15쌍 가운데 11쌍(73%)이 재현됐습니다.</li>
+  <li><strong>지능 지수는 외부 지표입니다.</strong> 아티피셜 애널리시스의 종합 지수를 썼고, 점수가 없는 모델은 연구진이 다시 계산했습니다. 연구진 스스로 공식 인증 값이 아니라고 밝힙니다.</li>
+</ol>
+
+<!-- 9 -->
+<h2 id="s9"><span class="num">9</span>에이전트 수 대신 물어야 할 것</h2>
+
+<p>에이전트 수는 성과가 아니라 비용입니다. 에이전트 시스템을 고르거나 제안서를 평가할 때는 개수 대신 다음을 물어야 합니다. 논문의 예측 모형도 이 가운데 여러 질문을 변수로 씁니다.</p>
+
+<ol class="check">
+  <li><strong>일이 서로 독립된 조각으로 나뉘는가.</strong> 금융 분석처럼 갈래가 나뉘면 팀이 유리합니다.</li>
+  <li><strong>다음 단계가 앞 단계의 판단에 기대는가.</strong> 그렇다면 한 에이전트에 맡기는 편이 낫습니다. 제작 계획에서는 모든 팀 구조가 39~70% 낮았습니다.</li>
+  <li><strong>에이전트 하나로 이미 몇 %를 맞히는가.</strong> 45% 안팎을 넘으면 팀의 이득은 작습니다.</li>
+  <li><strong>도구를 몇 개 쓰는가.</strong> 도구가 많을수록 같은 예산에서 조정 비용이 커집니다.</li>
+  <li><strong>누가 결과를 검수하는가.</strong> 검토 없이 합치는 구조는 오류를 키웁니다.</li>
+  <li><strong>같은 예산의 단일 에이전트와 비교했는가.</strong> 성과는 토큰과 대화 턴 같은 비용과 함께 보고해야 합니다.</li>
+</ol>
+
+<h2 id="end">맺으며: 팀의 크기보다 일의 모양</h2>
+
+<p>스미스의 핀 공장이 분업의 상징이 된 것은 일을 18개 공정으로 깔끔하게 나눌 수 있었기 때문입니다. AI 에이전트 팀도 다르지 않습니다. 나눌 수 있는 일은 팀이 빠르고, 이어 가야 하는 일은 혼자가 낫습니다. 혼자서도 잘하는 일에는 팀이 필요 없습니다.</p>
+
+<p>그래서 물어야 할 질문은 ‘에이전트를 몇 개 돌리나’가 아니라 ‘이 일은 나눌 수 있는 일인가’입니다. 모델이 바뀌면 답도 바뀌므로, 그 질문은 모델을 바꿀 때마다 다시 던져야 합니다.</p>
+
+<p>상편은 AI끼리 얼마나 잘 함께 일하는지가 기업의 크기를 정한다는 이론으로 끝났습니다. 이 실험이 보여 주는 지금의 답은 ‘나눌 수 있는 일은 함께 잘하고, 이어 가야 하는 일은 함께하면 더 못한다’에 가깝습니다. 다만 에이전트 서너 개가 같은 예산을 나눠 쓴 결과라서, 코즈의 천장이 앞으로도 그대로일지는 답하지 못합니다. 에이전트마다 비용을 따로 치르며 수를 늘려 보는 실험이 나와야 두 글의 질문이 만납니다.</p>
+
+<h2 id="refs">참고 자료</h2>
+
+<ol class="refs">
+  <li>Kim, Y., Gu, K., Park, C., Park, C., Schmidgall, S., … McDuff, D., &amp; Liu, X. (2026). <a href="https://arxiv.org/abs/2512.08296">Towards a Science of Scaling Agent Systems</a>. arXiv:2512.08296 (v1 2025년 12월 9일, v3 2026년 4월 8일).</li>
+  <li>Kim, Y., &amp; Liu, X. (2026). <a href="https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/">Towards a science of scaling agent systems: When and why agent systems work</a>. Google Research Blog, 2026년 1월 28일.</li>
+  <li>Imas, A., Koh, A., &amp; Legg, S. (2026). <a href="https://storage.googleapis.com/deepmind-media/papers/organizing-intelligence.pdf">Organizing Intelligence</a>. Google DeepMind working paper. <a href="https://arxiv.org/abs/2611.05417">arXiv:2611.05417</a>.</li>
+  <li>Li, J., Zhang, Q., Yu, Y., Fu, Q., &amp; Ye, D. (2024). <a href="https://arxiv.org/abs/2402.05120">More Agents Is All You Need</a>. <i>Transactions on Machine Learning Research</i>.</li>
+  <li>Cemri, M., Pan, M. Z., Yang, S., et al. (2025). <a href="https://arxiv.org/abs/2503.13657">Why Do Multi-Agent LLM Systems Fail?</a> arXiv:2503.13657.</li>
+  <li>Smith, A. (1776). <i>An Inquiry into the Nature and Causes of the Wealth of Nations</i>, Book I, Ch. 1.</li>
+  <li>Brooks, F. P. (1975). <i>The Mythical Man-Month</i>. Addison-Wesley.</li>
+  <li>Becker, G. S., &amp; Murphy, K. M. (1992). The Division of Labor, Coordination Costs, and Knowledge. <i>Quarterly Journal of Economics</i>, 107(4), 1137–1160.</li>
+  <li>Kremer, M. (1993). The O-Ring Theory of Economic Development. <i>Quarterly Journal of Economics</i>, 108(3), 551–575.</li>
+  <li>Sah, R. K., &amp; Stiglitz, J. E. (1986). The Architecture of Economic Systems: Hierarchies and Polyarchies. <i>American Economic Review</i>, 76(4), 716–727.</li>
+  <li>Alchian, A. A., &amp; Demsetz, H. (1972). Production, Information Costs, and Economic Organization. <i>American Economic Review</i>, 62(5), 777–795.</li>
+</ol>
+
+<footer class="site">
+  기준일 2026년 11월 20일. 논문 셋째 판(v3, 2026년 4월 8일)을 기준으로 썼습니다. 구글 리서치 블로그(2026년 1월 28일)는 첫 판 기준이라 일부 숫자(금융 분석 +80.9%, R² 0.513)가 이 글과 다릅니다. 따로 표시한 값은 논문의 표와 식으로 이 글이 계산했습니다.
+</footer>
+
+</main>
+
+<script>
+{
+  const ARCH = [
+    { id: 'ind', name: '독립형', shape: 'tri' },
+    { id: 'cen', name: '중앙집중형', shape: 'sq' },
+    { id: 'dec', name: '분산형', shape: 'dia' },
+    { id: 'hyb', name: '혼합형', shape: 'star' }
+  ];
+  const TASKS = [
+    { name: '웹 정보 찾기', sas: '0.318', v: {
+      ind: { p: -35, d: '−35%' }, cen: { p: 0.2, d: '+0.2%' }, dec: { p: 9.2, d: '+9.2%', s: '0.347' }, hyb: null } },
+    { name: '터미널 작업', sas: '0.344', v: {
+      ind: { p: 1.7, d: '+1.7%', s: '0.350' }, cen: { p: -19.2, d: '−19.2%', s: '0.278' },
+      dec: { p: -6.4, d: '−6.4%', s: '0.322', calc: true }, hyb: { p: -14.5, d: '−14.5%', s: '0.294', calc: true } } },
+    { name: '금융 분석', sas: '0.349', v: {
+      ind: { p: 57, d: '≈+57%', approx: true }, cen: { p: 80.8, d: '+80.8%', s: '0.631' },
+      dec: { p: 74.5, d: '+74.5%', s: '0.609' }, hyb: { p: 73.1, d: '+73.1%', s: '0.604' } } },
+    { name: '코드 수정', sas: '0.522', v: {
+      ind: { p: -14.9, d: '−14.9%', s: '0.444' }, cen: { p: -3.1, d: '−3.1%', s: '0.506' },
+      dec: { p: -5.4, d: '−5.4%', s: '0.494' }, hyb: { p: -2.1, d: '−2.1%', s: '0.511' } } },
+    { name: '제작 계획', sas: '0.568', v: {
+      ind: { p: -70.0, d: '−70.0%', s: '0.170' }, cen: { p: -50.3, d: '−50.3%', s: '0.282' },
+      dec: { p: -41.5, d: '−41.5%', s: '0.332' }, hyb: { p: -39.1, d: '−39.1%', s: '0.346' } } },
+    { name: '업무 도구', sas: '0.629', v: {
+      ind: { p: -11, d: '≈−11%', approx: true }, cen: { p: -1.2, d: '−1.2%' },
+      dec: { p: 5.6, d: '+5.6%', s: '0.664' }, hyb: { p: -1.2, d: '−1.2%' } } }
+  ];
+  const GROUPS = [
+    { label: '단일 에이전트 점수 45% 미만', rows: [0, 1, 2] },
+    { label: '단일 에이전트 점수 45% 이상', rows: [3, 4, 5] }
+  ];
+  const NS = 'http://www.w3.org/2000/svg';
+  const wrap = document.getElementById('dot-plot');
+  const svg = document.getElementById('dot-svg');
+  const tip = document.getElementById('dot-tip');
+  const readout = document.getElementById('dot-readout');
+  const btns = Array.from(document.querySelectorAll('#arch-btns [data-arch]'));
+  let sel = 'cen';
+  let lastW = 0;
+
+  const el = (name, attrs, text) => {
+    const e = document.createElementNS(NS, name);
+    Object.keys(attrs || {}).forEach(k => e.setAttribute(k, attrs[k]));
+    if (text != null) e.textContent = text;
+    return e;
+  };
+  const shapePath = (shape, r) => {
+    if (shape === 'tri') return `M0,${-r * 1.2}L${r * 1.1},${r * 0.8}L${-r * 1.1},${r * 0.8}Z`;
+    if (shape === 'sq') return `M${-r * 0.85},${-r * 0.85}H${r * 0.85}V${r * 0.85}H${-r * 0.85}Z`;
+    if (shape === 'dia') return `M0,${-r * 1.2}L${r * 1.2},0L0,${r * 1.2}L${-r * 1.2},0Z`;
+    let d = '';
+    for (let i = 0; i < 10; i++) {
+      const rad = (i % 2 === 0 ? r * 1.3 : r * 0.58);
+      const ang = -Math.PI / 2 + i * Math.PI / 5;
+      d += (i ? 'L' : 'M') + (rad * Math.cos(ang)).toFixed(2) + ',' + (rad * Math.sin(ang)).toFixed(2);
+    }
+    return d + 'Z';
+  };
+  const fmtTick = t => (t > 0 ? '+' : t < 0 ? '−' : '') + Math.abs(t) + (t === 0 ? '' : '%');
+
+  function updateReadout() {
+    const a = ARCH.find(x => x.id === sel);
+    const vals = TASKS.map(t => ({ t, v: t.v[sel] })).filter(o => o.v);
+    const up = vals.filter(o => o.v.p > 0).length;
+    const best = vals.reduce((m, o) => (o.v.p > m.v.p ? o : m));
+    const worst = vals.reduce((m, o) => (o.v.p < m.v.p ? o : m));
+    let txt = `${a.name}: ${vals.length}개 과제 중 ${up}개에서 단일 에이전트보다 높았습니다. 가장 좋은 과제는 ${best.t.name}(${best.v.d}), 가장 나쁜 과제는 ${worst.t.name}(${worst.v.d})입니다.`;
+    if (vals.length < TASKS.length) txt += ' 웹 정보 찾기 값은 논문에 없습니다.';
+    readout.textContent = txt;
+    btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.arch === sel ? 'true' : 'false'));
+  }
+
+  function showTip(t, a, v, x, y) {
+    tip.textContent = '';
+    const h = document.createElement('div'); h.className = 'h'; h.textContent = `${t.name}, ${a.name}`;
+    const vv = document.createElement('strong'); vv.className = 'v'; vv.textContent = v.d;
+    const s = document.createElement('div'); s.className = 's';
+    s.textContent = v.s ? `단일 ${t.sas} → ${v.s}` : `단일 ${t.sas} 대비`;
+    tip.appendChild(h); tip.appendChild(vv); tip.appendChild(s);
+    const note = v.approx ? '그림 2 설명의 범위에서 읽은 근삿값' : (v.calc ? '표 16의 모델별 점수로 계산' : '');
+    if (note) { const n = document.createElement('div'); n.className = 'n'; n.textContent = note; tip.appendChild(n); }
+    tip.hidden = false;
+    const W = wrap.clientWidth, tw = tip.offsetWidth, th = tip.offsetHeight;
+    let left = x + 16;
+    if (left + tw > W) left = x - 16 - tw;
+    tip.style.left = Math.max(0, left) + 'px';
+    tip.style.top = Math.max(0, y - th - 10) + 'px';
+  }
+  function hideTip() { tip.hidden = true; }
+
+  function draw() {
+    const W = Math.round(wrap.clientWidth);
+    if (!W) return;
+    lastW = W;
+    const narrow = W < 520;
+    const LW = narrow ? 0 : 150, VW = narrow ? 0 : 68, GAP = narrow ? 16 : 10, PR = narrow ? 6 : 4;
+    const x0 = LW + GAP + 8, x1 = W - VW - PR - (narrow ? 14 : 8);
+    const DMIN = -80, DMAX = 90;
+    const xs = p => x0 + (p - DMIN) / (DMAX - DMIN) * (x1 - x0);
+    const TOP = 26, GH = 28, RH = narrow ? 64 : 52, AX = 30;
+    const H = TOP + GROUPS.length * GH + TASKS.length * RH + AX;
+    const ticks = narrow ? [-80, -40, 0, 40, 80] : [-80, -60, -40, -20, 0, 20, 40, 60, 80];
+    svg.setAttribute('width', W);
+    svg.setAttribute('height', H);
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    hideTip();
+
+    const zx = xs(0);
+    svg.appendChild(el('text', { x: zx - 8, y: 16, 'text-anchor': 'end', class: 't-dir' }, narrow ? '← 낮음' : '← 단일보다 낮음'));
+    svg.appendChild(el('text', { x: zx + 8, y: 16, class: 't-dir' }, narrow ? '높음 →' : '단일보다 높음 →'));
+    if (!narrow) {
+      const a = ARCH.find(x => x.id === sel);
+      svg.appendChild(el('text', { x: W - PR, y: 16, 'text-anchor': 'end', class: 't-dir' }, a.name));
+    }
+
+    let y = TOP;
+    const marks = [];
+    GROUPS.forEach((g, gi) => {
+      if (gi > 0) svg.appendChild(el('line', { x1: 0, x2: W, y1: y + 0.5, y2: y + 0.5, class: 'sep' }));
+      svg.appendChild(el('text', { x: 0, y: y + 19, class: 't-grp' }, g.label));
+      y += GH;
+      g.rows.forEach(ri => {
+        const t = TASKS[ri];
+        const sy = narrow ? y + 44 : y + RH / 2;
+        const sel_v = t.v[sel];
+        if (narrow) {
+          const nm = el('text', { x: 0, y: y + 18, class: 't-name' }, t.name);
+          svg.appendChild(nm);
+          const nw = nm.getComputedTextLength ? nm.getComputedTextLength() : t.name.length * 13;
+          svg.appendChild(el('text', { x: Math.round(nw + 8), y: y + 18, class: 't-sub' }, `단일 ${t.sas}`));
+          svg.appendChild(el('text', { x: W - PR, y: y + 18, 'text-anchor': 'end', class: 't-val' }, sel_v ? sel_v.d : '—'));
+        } else {
+          svg.appendChild(el('text', { x: 0, y: sy - 3, class: 't-name' }, t.name));
+          svg.appendChild(el('text', { x: 0, y: sy + 15, class: 't-sub' }, `단일 ${t.sas}`));
+          svg.appendChild(el('text', { x: W - PR, y: sy + 5, 'text-anchor': 'end', class: 't-val' }, sel_v ? sel_v.d : '—'));
+        }
+        ticks.forEach(tk => {
+          svg.appendChild(el('line', { x1: xs(tk), x2: xs(tk), y1: sy - 15, y2: sy + 15, class: tk === 0 ? 'z-line' : 'g-line' }));
+        });
+        const items = ARCH.map(a => ({ a, v: t.v[a.id] })).filter(o => o.v).map(o => ({ a: o.a, v: o.v, x: xs(o.v.p), dy: 0 }));
+        items.sort((m, n) => m.x - n.x);
+        if (items.length > 1) {
+          svg.appendChild(el('line', { x1: items[0].x, x2: items[items.length - 1].x, y1: sy, y2: sy, class: 'range' }));
+        }
+        const OFF = { 1: [0], 2: [-6, 6], 3: [-9, 0, 9], 4: [-12, -4, 4, 12] };
+        let cluster = [];
+        const flush = () => { cluster.forEach((it, k) => { it.dy = OFF[cluster.length][k]; }); cluster = []; };
+        items.forEach((it, i) => {
+          if (i && it.x - items[i - 1].x < 13) { cluster.push(it); } else { flush(); cluster = [it]; }
+        });
+        flush();
+        items.forEach(it => marks.push({ t, it, sy }));
+        y += RH;
+      });
+    });
+
+    const axY = y + 18;
+    ticks.forEach(tk => {
+      svg.appendChild(el('text', { x: xs(tk), y: axY, 'text-anchor': 'middle', class: 't-tick' }, fmtTick(tk)));
+    });
+
+    marks.sort((m, n) => (m.it.a.id === sel) - (n.it.a.id === sel));
+    marks.forEach(({ t, it, sy }) => {
+      const on = it.a.id === sel;
+      const cy = sy + it.dy;
+      const g = el('g', { class: 'mk' + (on ? ' on' : ''), tabindex: '0', role: 'img', 'aria-label': `${t.name}, ${it.a.name}: ${it.v.d}` });
+      g.appendChild(el('circle', { cx: it.x.toFixed(1), cy: cy.toFixed(1), r: 14, class: 'hit' }));
+      g.appendChild(el('path', { d: shapePath(it.a.shape, on ? 6.6 : 5.4), transform: `translate(${it.x.toFixed(1)},${cy.toFixed(1)})`, class: 'shape' + (it.v.approx ? ' hollow' : '') }));
+      const show = () => showTip(t, it.a, it.v, it.x, cy);
+      g.addEventListener('pointerenter', show);
+      g.addEventListener('pointerdown', show);
+      g.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') hideTip(); });
+      g.addEventListener('focus', show);
+      g.addEventListener('blur', hideTip);
+      svg.appendChild(g);
+    });
+  }
+
+  btns.forEach(b => b.addEventListener('click', () => { sel = b.dataset.arch; updateReadout(); draw(); }));
+  svg.addEventListener('keydown', e => { if (e.key === 'Escape') hideTip(); });
+  const plotObserver = new ResizeObserver(() => { const w = Math.round(wrap.clientWidth); if (w !== lastW) draw(); });
+  plotObserver.observe(wrap);
+  updateReadout();
+  draw();
+}
+</script>
+</body>
+</html>

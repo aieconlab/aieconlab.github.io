@@ -1,0 +1,905 @@
+---
+title: "AI 조직의 경제학 (상): 능력은 서서히, 조정은 갑자기"
+date: 2026-12-26T00:30:01+09:00
+# post thumb
+images:
+  - "images/post/ai_organization_1_cover.png"
+#author
+author: "주영민 (Youngmin Ju)"
+# description
+description: "구글 딥마인드의 이론 논문 「Organizing Intelligence」로 AI가 기업의 크기와 사람의 임금을 어떻게 바꾸는지 살펴봅니다. AI 하나의 능력이 좋아질 때와 AI끼리의 조정이 좋아질 때 경제가 다르게 바뀌는 이유를 코즈의 기업 이론으로 설명합니다."
+# 목록/검색/RSS에 쓰이는 요약 (완성형 HTML은 자동 요약이 불가능하므로 직접 지정)
+summary: "AI 하나의 능력이 오르면 기업은 더 생산적이 되지만 커지지는 않습니다. AI끼리 손발을 맞추는 조정 능력이 문턱을 넘으면 코즈가 말한 기업 규모의 상한이 사라집니다. 구글 딥마인드의 「Organizing Intelligence」를 읽고, 그 차이가 기업 크기와 고용, 임금에 무엇을 뜻하는지 살펴봅니다."
+# Taxonomies
+categories: ["AI_분석"]
+tags: ["AI","AGENT","ECONOMICS","LABOR","RESEARCH"]
+type: "featured" # available type (regular or featured)
+# 완성형 HTML 문서 게시 방식 (layouts/_default/standalone.html)
+layout: "standalone"
+url: "/post/ai-organization-1/"
+draft: false
+---
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 조직의 경제학 (상): 능력은 서서히, 조정은 갑자기</title>
+<meta name="description" content="AI는 기업을 키울까, 쪼갤까. 구글 딥마인드의 「Organizing Intelligence」(2026)로 코즈의 질문을 다시 풉니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root {
+    color-scheme: light;
+    --sans: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+    --display: 'Fraunces', 'Pretendard', Georgia, serif;
+    --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --page: #f9f9f7;
+    --surface: #fcfcfb;
+    --ink: #171716;
+    --ink-2: #52514e;
+    --muted: #7a7872;
+    --grid: #e1e0d9;
+    --axis: #c3c2b7;
+    --line: rgba(11, 11, 11, 0.10);
+    --accent-ink: #1c5cab;
+    --series-1: #2a78d6;
+    --series-2: #eb6834;
+    --tint: rgba(42, 120, 214, 0.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --page: #0d0d0d;
+      --surface: #1a1a19;
+      --ink: #f0efec;
+      --ink-2: #c3c2b7;
+      --muted: #9a988f;
+      --grid: #2c2c2a;
+      --axis: #383835;
+      --line: rgba(255, 255, 255, 0.10);
+      --accent-ink: #86b6ef;
+      --series-1: #3987e5;
+      --series-2: #d95926;
+      --tint: rgba(57, 135, 229, 0.14);
+    }
+  }
+  * { box-sizing: border-box; }
+  .series { font-size: 15.5px; line-height: 1.65; color: var(--ink-2); margin: 0 0 14px; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.8;
+    letter-spacing: -0.005em;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px 72px; }
+  a { color: var(--accent-ink); text-underline-offset: 3px; }
+  p { margin: 0 0 16px; }
+
+  header.hero { padding: 56px 0 28px; border-bottom: 1px solid var(--line); }
+  .kicker { font-family: var(--display); font-size: 14px; font-weight: 600; letter-spacing: 0.06em; color: var(--accent-ink); margin: 0 0 14px; }
+  h1 { font-family: var(--display); font-weight: 700; font-size: clamp(32px, 7vw, 48px); line-height: 1.22; letter-spacing: -0.02em; margin: 0 0 16px; }
+  .dek { font-size: 19px; line-height: 1.65; color: var(--ink-2); margin: 0 0 18px; }
+  .meta { font-size: 13.5px; line-height: 1.6; color: var(--muted); margin: 0; }
+  .meta code { font-family: var(--mono); font-size: 12.5px; }
+
+  .summary { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--series-1); border-radius: 12px; padding: 18px 20px 8px; margin: 28px 0 8px; }
+  .summary .label { font-weight: 700; margin: 0 0 8px; }
+  .summary ul { margin: 0; padding-left: 1.15em; }
+  .summary li { margin-bottom: 10px; }
+
+  nav.toc { margin: 24px 0 0; font-size: 14.5px; line-height: 1.7; }
+  nav.toc .label { font-weight: 700; color: var(--ink-2); margin: 0 0 6px; }
+  nav.toc ol { margin: 0; padding-left: 1.4em; columns: 2; column-gap: 28px; }
+  nav.toc a { text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+
+  h2 { font-size: 24px; line-height: 1.4; letter-spacing: -0.015em; margin: 60px 0 16px; scroll-margin-top: 16px; }
+  h2 .num { font-family: var(--display); font-weight: 600; color: var(--accent-ink); margin-right: 10px; }
+  h3 { font-size: 18.5px; line-height: 1.45; margin: 34px 0 10px; }
+
+  blockquote.pull { margin: 24px 0; padding: 2px 0 2px 18px; border-left: 3px solid var(--axis); }
+  blockquote.pull p { font-family: var(--display); font-style: italic; font-weight: 500; font-size: 21px; line-height: 1.5; margin: 0 0 6px; }
+  blockquote.pull footer { font-size: 13.5px; color: var(--muted); }
+
+  .formula { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 16px 10px; margin: 20px 0; overflow-x: auto; }
+  .formula math { font-size: 1.22em; }
+  .formula .cap { font-size: 13px; color: var(--muted); text-align: center; margin: 8px 0 0; }
+
+  figure { margin: 28px 0; }
+  figcaption, .cap { font-size: 13.5px; line-height: 1.6; color: var(--muted); }
+
+  .tbl-title { font-weight: 700; font-size: 15.5px; margin: 28px 0 8px; }
+  .tbl-wrap { overflow-x: auto; margin: 0 0 8px; }
+  table.tbl { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.55; }
+  .tbl th { text-align: left; font-weight: 600; color: var(--ink-2); border-bottom: 1px solid var(--axis); padding: 8px 10px; white-space: nowrap; vertical-align: bottom; }
+  .tbl td { border-bottom: 1px solid var(--grid); padding: 10px; vertical-align: top; }
+  .tbl .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tbl td.rowhead { font-weight: 600; white-space: nowrap; }
+  .tbl td.wide { min-width: 10em; }
+  .tbl-note { font-size: 13.5px; line-height: 1.6; color: var(--muted); margin: 0 0 20px; }
+  .tbl .sub { display: block; font-size: 12.5px; line-height: 1.4; color: var(--muted); font-weight: 400; white-space: normal; }
+
+  .readbox { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px 6px; margin: 20px 0 24px; }
+  .readbox .label { font-weight: 700; margin: 0 0 6px; }
+  .readbox ul { margin: 0; padding-left: 1.15em; font-size: 15.5px; line-height: 1.7; }
+  .readbox li { margin-bottom: 8px; }
+
+  ul.props, ol.assume { padding-left: 1.2em; }
+  ul.props li, ol.assume li { margin-bottom: 12px; }
+
+  /* Interactive chart */
+  .viz-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 18px 14px; margin: 28px 0; }
+  .viz-title { font-weight: 700; font-size: 16px; line-height: 1.5; margin: 0 0 4px; }
+  .viz-readout { font-size: 15px; line-height: 1.6; color: var(--ink); margin: 0 0 10px; min-height: 3.2em; }
+  .viz-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13.5px; color: var(--ink-2); margin: 0 0 6px; }
+  .viz-legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .lkey { display: inline-block; width: 18px; height: 0; border-top: 2px solid; border-radius: 2px; }
+  .lkey.s1 { border-color: var(--series-1); }
+  .lkey.s2 { border-color: var(--series-2); }
+  .viz-plot { position: relative; }
+  #ceiling-svg { display: block; width: 100%; height: auto; font-family: var(--sans); touch-action: pan-y; outline: none; }
+  #ceiling-svg:focus-visible { outline: 2px solid var(--series-1); outline-offset: 4px; border-radius: 6px; }
+  #ceiling-svg .gridline { stroke: var(--grid); stroke-width: 1; }
+  #ceiling-svg .baseline { stroke: var(--axis); stroke-width: 1; }
+  #ceiling-svg .tick { fill: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+  #ceiling-svg .axis-title { fill: var(--ink-2); font-size: 12.5px; }
+  #ceiling-svg .line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  #ceiling-svg .line.s1 { stroke: var(--series-1); }
+  #ceiling-svg .line.s2 { stroke: var(--series-2); }
+  #ceiling-svg .dot { stroke: var(--surface); stroke-width: 2; }
+  #ceiling-svg .dot.s1 { fill: var(--series-1); }
+  #ceiling-svg .dot.s2 { fill: var(--series-2); }
+  #ceiling-svg .guide { stroke: var(--series-1); stroke-opacity: 0.4; stroke-width: 1; }
+  #ceiling-svg .xhair { stroke: var(--ink-2); stroke-opacity: 0.55; stroke-width: 1; }
+  #ceiling-svg .dlabel { fill: var(--ink); font-size: 12.5px; font-weight: 600; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+  #ceiling-svg .dlabel.quiet { fill: var(--ink-2); font-weight: 500; }
+  #ceiling-svg .hit { fill: transparent; cursor: crosshair; }
+  .viz-tip { position: absolute; z-index: 2; pointer-events: none; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.10); padding: 8px 10px; font-size: 13px; line-height: 1.5; min-width: 168px; }
+  .tip-head { color: var(--ink-2); font-size: 12px; margin-bottom: 4px; }
+  .tip-row { display: flex; align-items: center; gap: 8px; }
+  .tip-row strong { font-variant-numeric: tabular-nums; min-width: 2.6em; }
+  .tip-lab { color: var(--ink-2); }
+  .viz-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 12px 0 4px; }
+  .viz-controls label { font-size: 14.5px; font-weight: 600; white-space: nowrap; }
+  .viz-controls output { font-variant-numeric: tabular-nums; color: var(--accent-ink); }
+  .viz-controls input[type=range] { flex: 1 1 220px; accent-color: var(--series-1); min-width: 180px; }
+  .presets { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
+  .presets button { font: inherit; font-size: 13px; line-height: 1.3; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--page); color: var(--ink); cursor: pointer; }
+  .presets button:hover { border-color: var(--axis); }
+  .presets button[aria-pressed="true"] { border-color: var(--series-1); background: var(--tint); }
+  details.viz-table { margin: 10px 0 6px; font-size: 14px; }
+  details.viz-table summary { cursor: pointer; color: var(--accent-ink); }
+  details.viz-table table { margin-top: 8px; }
+
+  /* Four regimes */
+  .rg { display: grid; grid-template-columns: 26px 1fr; column-gap: 8px; }
+  .rg-y { grid-column: 1; grid-row: 1; writing-mode: vertical-rl; text-orientation: sideways; transform: rotate(180deg); text-align: center; font-size: 13px; color: var(--ink-2); }
+  .rg-grid { grid-column: 2; grid-row: 1; position: relative; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 16px; }
+  .rg-grid::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px dashed var(--series-1); transform: translateY(-1px); }
+  .rg-grid::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1px dashed var(--axis); }
+  .cell { position: relative; z-index: 1; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 14px 10px; }
+  .cell h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.4; }
+  .cell ul { margin: 0; padding-left: 1.05em; font-size: 14px; line-height: 1.6; }
+  .cell li { margin-bottom: 4px; }
+  .rg-x { grid-column: 2; grid-row: 2; display: grid; grid-template-columns: 1fr 1fr; text-align: center; font-size: 13px; color: var(--ink-2); margin-top: 10px; }
+  .rg-xt { grid-column: 2; grid-row: 3; text-align: center; font-size: 13px; color: var(--ink-2); }
+  .rg-key { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 12px; }
+  .rg-key span { display: inline-flex; align-items: center; gap: 8px; }
+  .dkey { display: inline-block; width: 22px; height: 0; }
+  .dkey.coord { border-top: 2px dashed var(--series-1); }
+  .dkey.comp { border-top: 1px dashed var(--axis); }
+
+  ol.refs { padding-left: 1.4em; }
+  ol.refs li { font-size: 14.5px; line-height: 1.65; margin-bottom: 8px; }
+  footer.site { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 16px; font-size: 13px; line-height: 1.6; color: var(--muted); }
+
+  @media (max-width: 560px) {
+    body { font-size: 16.5px; }
+    header.hero { padding-top: 40px; }
+    .dek { font-size: 17.5px; }
+    h2 { font-size: 22px; margin-top: 48px; }
+    nav.toc ol { columns: 1; }
+    table.tbl { font-size: 14px; }
+    .tbl th, .tbl td { padding: 8px 6px; }
+    .tbl td.rowhead { white-space: normal; min-width: 5.5em; }
+    .viz-card { padding: 14px 12px 12px; }
+    .rg-grid { gap: 10px; }
+    .cell { padding: 11px 10px 8px; }
+    .cell h4 { font-size: 15px; }
+    .cell ul { font-size: 13px; }
+    blockquote.pull p { font-size: 19px; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<header class="hero">
+  <p class="kicker">AIEconLab · AI 조직의 경제학 (상)</p>
+  <h1>능력은 서서히,<br>조정은 갑자기</h1>
+  <p class="dek">AI는 기업을 키울까, 쪼갤까. 구글 딥마인드의 이론 논문 「Organizing Intelligence」로 89년 전 코즈가 던진 질문을 다시 풉니다.</p>
+  <p class="series">AI 조직을 다룬 논문 두 편을 이어 읽습니다. 상편은 AI가 기업의 크기를 어떻게 바꾸는지 이론으로 따지고, <a href="/post/ai-organization-2/">하편</a>은 AI 에이전트를 여럿 붙이면 정말 일을 더 잘하는지 실험으로 확인합니다.</p>
+  <p class="meta">기준: Imas, Koh &amp; Legg, “Organizing Intelligence,” Google DeepMind working paper, 2026년 10월 29일 판 (<code>arXiv:2611.05417</code>)</p>
+</header>
+
+<aside class="summary" aria-label="핵심 요약">
+  <p class="label">핵심 요약</p>
+  <ul>
+    <li>AI가 기업 크기를 어떻게 바꿀지는 어떤 능력이 좋아지느냐에 달려 있습니다. AI 하나의 능력(competence)이 오르면 기업은 더 생산적이 되지만 커지지 않고, 경제는 서서히 바뀝니다.</li>
+    <li>AI끼리 손발을 맞추는 조정 능력(coordination)이 문턱을 넘으면 코즈가 말한 기업 규모의 상한이 사라지고, 수요가 큰 시장이 소수의 AI 중심 기업으로 갑자기 쏠릴 수 있습니다.</li>
+    <li>사람 임금의 기준선은 AI를 돌리는 연산 비용입니다. 사람은 AI보다 나은 만큼만 웃돈을 받고, 논문 예시에서는 AI가 사람 평균 수준에만 와도 임금이 30~46% 내려갑니다.</li>
+    <li>논문이 모은 증거는 지금 AI의 개인 능력은 빠르게 오르지만 조정은 문턱에 한참 못 미친다는 쪽을 가리킵니다. 그래서 먼저 지켜볼 지표는 고용률보다 임금과 신입 채용입니다.</li>
+  </ul>
+</aside>
+
+<nav class="toc" aria-label="목차">
+  <p class="label">목차</p>
+  <ol>
+    <li><a href="#s1">코즈의 질문을 AI에 다시 묻다</a></li>
+    <li><a href="#s2">능력은 곱해지고, 조정은 지수에 들어간다</a></li>
+    <li><a href="#s3">코즈의 천장은 조정 점수가 정한다</a></li>
+    <li><a href="#s4">네 가지 국면</a></li>
+    <li><a href="#s5">고용은 서서히 줄거나 한꺼번에 무너진다</a></li>
+    <li><a href="#s6">사람의 값은 연산 비용에 묶인다</a></li>
+    <li><a href="#s7">지금은 어디쯤인가</a></li>
+    <li><a href="#s8">읽을 때 붙잡아야 할 가정</a></li>
+    <li><a href="#s9">무엇을 재고 지켜볼까</a></li>
+  </ol>
+</nav>
+
+<!-- 1 -->
+<h2 id="s1"><span class="num">1</span>코즈의 질문을 AI에 다시 묻다</h2>
+
+<p>1937년 로널드 코즈는 「기업의 본질」에서 단순한 질문을 던졌습니다. 시장이 그렇게 효율적이라면 기업은 왜 있고, 기업이 그렇게 유리하다면 왜 모든 생산을 거대 기업 하나가 하지 않을까요.</p>
+
+<p>코즈의 답은 일종의 저울이었습니다. 기업은 거래 하나를 안에서 처리하는 비용이 시장에서 처리하는 비용과 같아질 때까지 커집니다. 기업이 커질수록 내부 관리 비용이 늘기 때문에, 성장은 어느 크기에서 멈춥니다.</p>
+
+<p>AI는 이 저울의 두 접시를 모두 건드립니다. AI 에이전트가 거래 상대를 찾고 협상하고 계약하는 비용을 낮추면 일을 기업 밖으로 내보내기 쉬워져 기업은 작아집니다. 샤히디 등(2025)이 ‘코즈 특이점’이라는 이름으로 다룬 경로입니다. 반대로 AI가 조직 안에서 일을 나누고 맞추는 비용을 낮추면 기업은 더 커질 수 있습니다. 「Organizing Intelligence」는 이 두 번째 경로를 모형으로 계산합니다.</p>
+
+<p class="tbl-title">AI가 낮추는 두 가지 비용</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th></th><th>시장 쪽 경로</th><th>기업 안쪽 경로</th></tr></thead>
+  <tbody>
+    <tr><td class="rowhead">AI가 낮추는 비용</td><td>상대를 찾고 협상하고 계약하는 비용</td><td>일을 나누고 손발을 맞추는 비용</td></tr>
+    <tr><td class="rowhead">코즈의 저울에서</td><td>시장에서 거래하는 쪽이 유리해짐</td><td>기업 안에서 처리하는 쪽이 유리해짐</td></tr>
+    <tr><td class="rowhead">기업 크기</td><td>작아지는 방향</td><td>커지는 방향</td></tr>
+    <tr><td class="rowhead">대표 논의</td><td>샤히디 등(2025), 「The Coasean Singularity?」</td><td>이마스·코·레그(2026), 「Organizing Intelligence」</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="tbl-note">두 경로 모두 코즈의 계산 안에 있습니다. 어느 쪽이 더 빨리 움직이느냐가 기업 크기를 정합니다.</p>
+
+<p>논문과 함께 공개된 에세이는 결론을 한 문장으로 요약합니다.</p>
+
+<blockquote class="pull">
+  <p lang="en">“competence reshapes the economy gradually, whereas coordination abruptly transforms it.”</p>
+  <footer>이마스·코·레그, 「The Economics of Intelligence」, DeepMind Institute (2026)</footer>
+</blockquote>
+
+<p>AI 하나하나가 똑똑해지는 일은 경제를 서서히 바꾸고, AI끼리 함께 일하는 능력이 좋아지는 일은 경제를 갑자기 바꾼다는 뜻입니다. 이 글은 그 결론이 어디서 나오는지, 그리고 그것이 사람의 값에 무엇을 뜻하는지 따라갑니다.</p>
+
+<!-- 2 -->
+<h2 id="s2"><span class="num">2</span>능력은 곱해지고, 조정은 지수에 들어간다</h2>
+
+<p>「Organizing Intelligence」는 구글 딥마인드의 알렉스 이마스, 앤드루 코, 셰인 레그가 2026년 10월 29일 공개한 108쪽 분량의 이론 논문입니다. 이마스는 시카고대, 코는 컬럼비아대에도 적을 두고 있고, 레그는 딥마인드 공동창업자입니다. 저자들은 결과가 실증적 예측이 아니라 모형의 가정에서 나온 시나리오라고 밝힙니다.</p>
+
+<p>출발점은 지능의 정의입니다. 저자들은 지능을 ‘목표를 이루는 능력’으로 정의하고(레그·허터, 2007), 경제에서 목표를 이루는 단위는 개인이 아니라 서로 경쟁하는 기업이라고 봅니다. 그래서 질문도 ‘AI가 사람보다 나은가’가 아니라 ‘AI가 섞인 조직이 사람 조직을 이기는가’가 됩니다.</p>
+
+<p>모형 속 사람과 AI는 모두 여러 분야의 능력 점수와 조정 점수 하나를 가집니다. 저자들이 꼽는 AI와 사람의 차이는 두 가지입니다. AI의 전문성은 연산 비용만 내면 똑같이 복제되지만 사람의 전문성은 공급이 정해져 있고, AI는 사람과 같은 조정 한계를 겪지 않을 수 있습니다. 사람의 조정 한계는 나뉘는 주의, 전하기 어려운 암묵지, 집단이 커질수록 갈라지는 이해관계에서 옵니다.</p>
+
+<p>네 요소를 곱하면 기업의 1인당 생산이 나옵니다. <i>m</i>은 기업의 인원, <i>ȳ</i>*는 구성원의 평균 조정 점수입니다.</p>
+
+<div class="formula" role="figure" aria-label="1인당 생산 식">
+<math display="block">
+  <mfrac><mi>F</mi><mi>m</mi></mfrac>
+  <mo>=</mo>
+  <mi>L</mi>
+  <mo>×</mo>
+  <msup><mi>e</mi><mrow><mi>ϕ</mi><mi>m</mi><mo>/</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>m</mi><mo stretchy="false">)</mo></mrow></msup>
+  <mo>×</mo>
+  <msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>m</mi><mo stretchy="false">)</mo></mrow><msup><mover accent="true"><mi>y</mi><mo>¯</mo></mover><mo>*</mo></msup></msup>
+  <mo>×</mo>
+  <mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><mi>m</mi></mrow></mfrac>
+</math>
+<p class="cap">논문 2.1절의 예시 생산함수. 예시에서 ϕ = 7/4입니다.</p>
+</div>
+
+<ul class="props">
+  <li><strong>능력 수준 <i>L</i></strong>: 구성원 평균 능력의 조화평균입니다. 한 분야라도 약하면 전체가 끌려 내려가는 ‘약한 고리’ 구조로, 크레머의 O링 이론(1993)을 따릅니다.</li>
+  <li><strong>분업 이득</strong>: 인원이 늘면 빠르게 오르다가 곧 멈춥니다. 예시의 ϕ = 7/4에서는 기업이 아무리 커져도 혼자 일할 때의 약 5.75배(e<sup>1.75</sup>)를 넘지 못합니다.</li>
+  <li><strong>동료 효과</strong>: 동료가 해 둔 일 위에 쌓는 효과입니다. 평균 조정 점수가 높을수록 커집니다.</li>
+  <li><strong>주의 분산</strong>: 인원이 늘수록 각자의 주의가 나뉘어 1인당 생산을 깎습니다.</li>
+</ul>
+
+<p>이 식에서 눈여겨볼 곳은 두 능력이 들어가는 자리입니다. 능력 <i>L</i>은 곱셈으로 들어가 곡선 전체를 위아래로만 옮깁니다. 조정 점수는 지수로 들어가 곡선의 모양, 곧 인원을 늘릴 때 1인당 생산이 오르는지 내리는지를 바꿉니다. 능력은 ‘얼마나 잘 만드나’를, 조정은 ‘얼마나 커질 수 있나’를 정하는 셈입니다.</p>
+
+<h3>예시 경제의 등장인물</h3>
+
+<p>논문은 이 식을 사람 14명이 사는 작은 예시 경제로 보여 줍니다. 이 글에 나오는 숫자는 대부분 이 예시에서 나옵니다.</p>
+
+<p class="tbl-title">예시 경제의 사람들</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>역할</th><th class="num">인원</th><th class="num">코딩</th><th class="num">글쓰기</th><th class="num">조정</th></tr></thead>
+  <tbody>
+    <tr><td class="rowhead">코더</td><td class="num">6명</td><td class="num">9</td><td class="num">1</td><td class="num">0.75</td></tr>
+    <tr><td class="rowhead">작가</td><td class="num">6명</td><td class="num">1</td><td class="num">9</td><td class="num">0.75</td></tr>
+    <tr><td class="rowhead">조정자</td><td class="num">2명</td><td class="num">1</td><td class="num">1</td><td class="num">0.97</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="tbl-note">출처: 논문 2절의 예시. 이 글에서 ‘전문가’는 코더와 작가 12명을, ‘조정자’는 조정자 2명을 가리킵니다.</p>
+
+<p>코더와 작가는 한 가지 일만 잘하는 ‘거울상’ 전문가입니다. 조정자는 두 일 모두 서툴지만 여럿이 함께 일하게 만드는 데 능합니다. 조정자 한 명이 전문가 6명 팀에 들어가면 팀의 평균 조정 점수가 0.75에서 0.78로 오르고, 3절에서 볼 최적 기업 규모가 6명에서 7명으로 늘어납니다.</p>
+
+<p>현실로 옮기면 조정자는 PM이나 편집자에 가까워 보입니다. 다만 이것은 필자의 비유입니다. 논문은 예시의 조정자를 관리자나 팀장으로 부르지 않고, 조정을 규범·소통 비용·이해관계의 마찰 같은 말로만 설명합니다. 모형에는 위계도 없어서, 조정자는 지시하는 사람이 아니라 팀의 평균 조정 점수를 끌어올리는 사람입니다.</p>
+
+<div class="readbox" role="note" aria-label="숫자 읽는 법">
+  <p class="label">숫자 읽는 법</p>
+  <ul>
+    <li>능력 점수(9, 1)와 조정 점수(0.75, 0.97)는 단위가 없는 모형 값입니다. 사람끼리, 또는 사람과 AI를 견주는 데만 씁니다.</li>
+    <li>임금은 AI 복제본 하나를 빌리는 비용을 1로 놓고 잽니다. 임금이 1보다 크면 기업이 그 사람에게 AI 복제본 하나보다 많은 돈을 낸다는 뜻입니다.</li>
+    <li>0.25는 일하지 않을 때 얻는 값(외부 선택지)입니다. 임금이 이보다 낮아지면 그 사람은 일하지 않습니다. 5절의 고용 경로 예시만 이 값을 1로 바꿉니다.</li>
+  </ul>
+</div>
+
+<h3>모자이크 지능</h3>
+
+<p>사람의 강점이 제각각이라는 사실은 임금으로도 드러납니다. 코더끼리만 모인 팀은 능력 수준이 1.8에 그칩니다. 글쓰기 점수 1이 조화평균을 끌어내리기 때문입니다. 코더와 작가를 섞으면 팀의 평균 능력이 (5, 5)가 되어 능력 수준이 5로, 약 2.8배 오릅니다.</p>
+
+<p>임금도 같은 비율로 오릅니다. 코더 임금은 코더끼리 일할 때 1.49(바닥의 약 6배)에서 작가와 섞일 때 4.13(약 16.5배)으로 약 2.8배가 됩니다. 팀 인원이 같으면 1인당 생산이 능력 수준에 비례하기 때문입니다. 저자들은 서로의 빈틈을 메우는 이 조합을 ‘모자이크 지능’이라 부릅니다.</p>
+
+<p>같은 AI 복제본은 이런 조합을 만들지 못합니다. 복제본은 약점도 똑같아서, 늘리면 처리량은 커져도 능력의 폭은 넓어지지 않습니다. 에세이는 100명에게 여섯 분야 퀴즈를 풀게 한 뒤 강점이 겹치지 않게 짝지은 팀이 무작위 짝보다 32% 높은 성과를 냈다고 소개합니다. 다만 과제와 짝짓기 방식이 자세히 공개되지 않았고 논문 본문에는 없는 결과라서, 효과의 크기는 조심해서 읽어야 합니다.</p>
+
+<!-- 3 -->
+<h2 id="s3"><span class="num">3</span>코즈의 천장은 조정 점수가 정한다</h2>
+
+<p>평균 조정 점수가 1보다 작으면 1인당 생산은 어느 인원에서 정점을 찍고 내려갑니다. 그 인원이 최적 기업 규모이고, 논문은 이 상한을 ‘코즈의 천장(Coasean ceiling)’이라 부릅니다.</p>
+
+<div class="formula" role="figure" aria-label="최적 기업 규모 식">
+<math display="block">
+  <msup><mi>m</mi><mo>*</mo></msup>
+  <mo>=</mo>
+  <mfrac><mi>ϕ</mi><mrow><mn>1</mn><mo>−</mo><msup><mover accent="true"><mi>y</mi><mo>¯</mo></mover><mo>*</mo></msup></mrow></mfrac>
+  <mo>−</mo>
+  <mn>1</mn>
+</math>
+<p class="cap">평균 조정 점수가 1보다 작을 때의 최적 규모(논문 2.1절).</p>
+</div>
+
+<p>예시에서 전문가만 모인 팀(조정 0.75)은 6명에서, 조정자 한 명이 합류한 팀(평균 0.78)은 7명에서 정점을 찍습니다. 조정 점수가 1에 다가갈수록 최적 규모는 폭발적으로 커져, 0.9면 16.5명, 0.97이면 약 57명이 됩니다. AI만으로 된 기업에서는 이 평균 조정 점수가 곧 AI의 조정 능력이므로, 이 글에서는 그 값을 ‘AI의 조정 지수’라고 부릅니다.</p>
+
+<p>조정 점수는 ‘인원을 두 배로 늘리면 산출이 몇 배가 되는가’로 읽으면 쉽습니다. 기업이 충분히 크면 분업 이득은 거의 다 차고, 총산출은 대략 인원을 조정 점수만큼 거듭제곱한 값에 비례합니다. 그래서 인원이 두 배가 되면 총산출은 2를 조정 점수만큼 거듭제곱한 배수로 늘어납니다.</p>
+
+<p class="tbl-title">조정 점수 읽는 법: 인원을 두 배로 늘리면</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>조정 점수</th><th class="num">총산출</th><th class="num">1인당 생산</th></tr></thead>
+  <tbody>
+    <tr><td>0.48~0.68<span class="sub">논문이 인용한 현재 다중 에이전트 추정</span></td><td class="num">1.39~1.60배</td><td class="num">20~30% 감소</td></tr>
+    <tr><td>0.75<span class="sub">예시의 전문가</span></td><td class="num">1.68배</td><td class="num">16% 감소</td></tr>
+    <tr><td>0.97<span class="sub">예시의 조정자</span></td><td class="num">1.96배</td><td class="num">2% 감소</td></tr>
+    <tr><td>1<span class="sub">문턱</span></td><td class="num">2배</td><td class="num">그대로</td></tr>
+    <tr><td>1.20<span class="sub">초협력의 예</span></td><td class="num">2.30배</td><td class="num">15% 증가</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="tbl-note">계산: 총산출 배수 = 2<sup>조정 점수</sup>, 1인당 생산 배수 = 2<sup>조정 점수 − 1</sup>. 분업 이득이 거의 다 찬 큰 기업에서 성립하는 근사입니다.</p>
+
+<figure class="viz-card" id="ceiling">
+  <p class="viz-title">조정 점수가 1에 다가갈수록 정점이 멀어지고, 1을 넘으면 사라진다</p>
+  <p class="viz-readout" id="ceiling-readout" aria-live="polite"></p>
+  <div class="viz-legend" aria-hidden="true">
+    <span><i class="lkey s1"></i>선택한 조정 점수</span>
+    <span><i class="lkey s2"></i>전문가만 모인 팀(0.75)</span>
+  </div>
+  <div class="viz-plot">
+    <svg id="ceiling-svg" viewBox="0 0 640 340" role="img" tabindex="0" aria-label="기업 인원에 따른 1인당 생산 곡선. 평균 조정 점수를 바꾸면 정점의 위치가 바뀝니다." aria-describedby="ceiling-readout"></svg>
+    <div class="viz-tip" id="ceiling-tip" hidden></div>
+  </div>
+  <div class="viz-controls">
+    <label for="coord">평균 조정 점수 <output id="coord-out" for="coord">0.90</output></label>
+    <input type="range" id="coord" min="0.5" max="1.3" step="0.01" value="0.90">
+    <div class="presets" role="group" aria-label="예시 값">
+      <button type="button" data-y="0.75" aria-pressed="false">전문가 팀 0.75</button>
+      <button type="button" data-y="0.78" aria-pressed="false">조정자 합류 0.78</button>
+      <button type="button" data-y="0.97" aria-pressed="false">조정자 수준의 AI 0.97</button>
+      <button type="button" data-y="1.2" aria-pressed="false">초협력 예시 1.20</button>
+    </div>
+  </div>
+  <details class="viz-table">
+    <summary>표로 보기</summary>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th class="num">인원 m</th><th class="num" id="ceiling-th-sel">조정 0.90</th><th class="num">전문가 팀 0.75</th></tr></thead>
+        <tbody id="ceiling-tbody"></tbody>
+      </table>
+    </div>
+  </details>
+  <figcaption>식: 논문 2.1절의 예시 생산함수(ϕ = 7/4). 능력 수준 <i>L</i> = 1로 두었으므로 곡선의 높이보다 모양을 보세요. 0.75와 0.78은 논문 예시의 팀이고, 나머지 값은 같은 식으로 계산했습니다. 그래프 위를 누르거나 방향키를 쓰면 인원별 값을 볼 수 있습니다.</figcaption>
+</figure>
+
+<p>앞의 표에서 마지막 열이 1을 경계로 감소에서 증가로 바뀌는 것이 핵심입니다. 조정 점수가 1보다 작으면 인원을 늘릴수록 1인당 생산이 줄어 어딘가에서 성장이 멈추고, 1보다 크면 늘릴수록 1인당 생산이 늘어 멈출 이유가 사라집니다. 조정 점수가 1 근처에서 조금만 움직여도 큰 기업의 운명이 뒤집히는 이유이고, 저자들이 ‘상전이(phase transition)’라는 물리학 용어를 쓰는 이유입니다.</p>
+
+<p>사람 조직의 천장은 오래전부터 알려져 있었습니다. 소프트웨어 공학의 브룩스 법칙(1975)은 늦어진 프로젝트에 사람을 더하면 소통 경로가 <i>n</i>(<i>n</i>−1)/2개로 늘어 일정이 더 늦어진다고 말합니다. 이 소통 비용이 모형의 주의 분산 항에 해당합니다. 다만 브룩스는 프로젝트 하나의 일정을 다뤘고, 논문은 시장에서 기업 규모가 정해지는 균형을 다룬다는 점이 다릅니다.</p>
+
+<!-- 4 -->
+<h2 id="s4"><span class="num">4</span>네 가지 국면</h2>
+
+<p>논문은 AI의 두 능력이 각각 문턱을 넘는지에 따라 네 국면을 그립니다. 개인 능력의 문턱은 AI가 모든 분야에서 가장 뛰어난 사람보다 나아지는 지점이고, 조정 능력의 문턱은 조정 지수가 1을 넘는 지점입니다.</p>
+
+<p>예시 경제에는 시장도 두 개 있습니다. 수요가 사실상 무한해 만드는 대로 팔리는 ‘깊은 시장’과, 수요가 작아 기업이 크게 자랄 수 없는 ‘틈새시장’입니다.</p>
+
+<figure class="regimes" aria-label="AI의 개인 능력과 조정 능력으로 나눈 네 국면">
+  <div class="rg">
+    <div class="rg-y">AI끼리의 조정 능력 →</div>
+    <div class="rg-grid">
+      <div class="cell">
+        <h4>초협력 AI</h4>
+        <ul>
+          <li>능력은 평균 수준, 조정은 문턱 위</li>
+          <li>코즈의 천장이 사라짐</li>
+          <li>깊은 시장이 소수 AI 기업으로 갑자기 집중</li>
+          <li>조정자 일부가 일자리를 잃음</li>
+        </ul>
+      </div>
+      <div class="cell">
+        <h4>초지능(ASI)</h4>
+        <ul>
+          <li>능력과 조정 모두 문턱 위</li>
+          <li>깊은 시장은 거대 AI 기업이 차지</li>
+          <li>사람은 의료·교육처럼 관계가 가치인 일로 옮겨 갈 수 있음</li>
+        </ul>
+      </div>
+      <div class="cell">
+        <h4>최소 AGI</h4>
+        <ul>
+          <li>AI가 사람 평균 수준에 도달</li>
+          <li>시장 구조는 거의 그대로</li>
+          <li>고용은 유지, 임금은 하락</li>
+        </ul>
+      </div>
+      <div class="cell">
+        <h4>초능력 AI</h4>
+        <ul>
+          <li>모든 전문가보다 잘하지만 조정은 문턱 아래</li>
+          <li>기업은 더 생산적이 되지만 커지지 않음</li>
+          <li>‘집중 없는 풍요’, 인원은 줄어듦</li>
+        </ul>
+      </div>
+    </div>
+    <div class="rg-x"><span>최고 전문가보다 낮음</span><span>모든 전문가보다 높음</span></div>
+    <div class="rg-xt">AI 하나의 개인 능력 →</div>
+  </div>
+  <figcaption>
+    <div class="rg-key"><span><i class="dkey coord"></i>조정 문턱(조정 지수 1)</span><span><i class="dkey comp"></i>개인 능력 문턱(모든 분야의 최고 전문가)</span></div>
+    출처: 이마스·코·레그(2026) 논문 2.3절과 에세이. 네 국면은 시나리오이며 시간 순서가 아닙니다.
+  </figcaption>
+</figure>
+
+<p>네 국면 뒤에는 세 가지 명제가 있습니다.</p>
+
+<ul class="props">
+  <li><strong>기업 규모(명제 2)</strong>: 능력 향상만으로는 최적 규모가 바뀌지 않습니다. 조정이 서툰 AI가 사람 자리를 채우면 평균 조정력이 떨어져 기업이 작아질 수 있고, AI가 사람보다 조정을 잘하면 구성 변화가 기업 성장을 더 키웁니다.</li>
+  <li><strong>시장 집중(명제 3)</strong>: 시장이 무한히 커질 때 AI의 조정 지수가 1보다 작으면 작은 기업이 여럿 생길 뿐 가장 큰 기업의 점유율은 0으로 갑니다. 1보다 크면 산출이 시장 전체에 가까운 규모의 기업으로 모입니다.</li>
+  <li><strong>사람 팀의 자리(명제 4)</strong>: AI가 개별 사람보다 낫더라도 사람 능력을 조합해 닿을 수 있는 범위 안에 있으면, 서로 보완하는 사람들의 기업이 AI를 이길 수 있습니다. AI가 모든 분야와 조정에서 그 범위를 넘고 연산 비용이 사람의 외부 선택지보다 싸면 모든 기업이 AI로만 채워집니다.</li>
+</ul>
+
+<p>저자들은 어느 능력이 먼저 문턱을 넘을지 예측하지 않습니다. 다만 에세이는 지금을 개인 능력은 빠르게 오르고 조정은 뒤처진 상태로 진단합니다.</p>
+
+<!-- 5 -->
+<h2 id="s5"><span class="num">5</span>고용은 서서히 줄거나 한꺼번에 무너진다</h2>
+
+<p>AI가 사람 일자리를 줄이는 길은 두 가지입니다(명제 5). 사람과 AI가 섞인 기업 안에서 AI가 사람을 조금씩 대신하면 고용은 연속적으로 줄어듭니다. AI만으로 된 기업이 사람 기업과의 경쟁에서 이기면 고용은 한꺼번에 무너집니다.</p>
+
+<p class="tbl-title">두 경로의 예시</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>경로</th><th>바꾼 조건</th><th>결과</th></tr></thead>
+  <tbody>
+    <tr><td class="rowhead">기업 안 경로</td><td>AI 조정 0.96 고정, AI 능력 3 → 3.4</td><td>혼합 기업 안의 전문가 고용이 서서히 줄다가 AI 능력이 약 3.3에 이르면 0이 됨</td></tr>
+    <tr><td class="rowhead">기업 간 경로</td><td>AI 능력 4 고정, AI 조정 0.80 → 1.04</td><td>조정 0.8521에서 사람만 있는 기업이 사라지며 전문가 고용이 12명에서 0명으로 한 번에 떨어짐</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="tbl-note">출처: 논문 2.4절. 이 절의 예시는 외부 선택지를 0.25에서 1로 바꿉니다(연산 비용은 1 그대로). 그래서 6절의 임금 숫자와 직접 비교할 수 없습니다.</p>
+
+<p>기업 간 경로에서 고용이 왜 한꺼번에 무너지는지는 임금이 정해지는 방식을 보면 알 수 있습니다. 사람 기업과 AI 기업이 따로 경쟁하면, 사람 임금은 연산 비용에 ‘사람 기업의 1인당 생산 ÷ AI 기업의 1인당 생산’을 곱한 값이 됩니다. 단 일하지 않을 때 얻는 외부 선택지 <i>w</i>보다 낮아지지는 않습니다.</p>
+
+<div class="formula" role="figure" aria-label="따로 경쟁할 때의 사람 임금 식">
+<math display="block">
+  <mtext>사람 임금</mtext>
+  <mo>=</mo>
+  <mo movablelimits="false">max</mo>
+  <mo stretchy="false">{</mo>
+  <mi>w</mi>
+  <mo separator="true">,</mo>
+  <mspace width="0.4em"></mspace>
+  <mi>r</mi>
+  <mo>·</mo>
+  <mfrac><mrow><mi>a</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mrow><mi>a</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></mfrac>
+  <mo stretchy="false">}</mo>
+</math>
+<p class="cap">a(1)과 a(0)은 각각 사람만 있는 기업과 AI만 있는 기업이 낼 수 있는 최대 1인당 생산입니다. AI만 있는 기업이 늘 활동하는 경우의 결과입니다(명제 5).</p>
+</div>
+
+<p>AI 기업이 좋아질수록 분모 a(0)이 커져 임금이 먼저 내려갑니다. 임금이 외부 선택지까지 내려간 뒤에도 AI 기업이 더 나아지면, 사람을 쓰는 기업은 더 버틸 수 없어 고용이 한 번에 사라집니다. 논문의 설명대로 임금 웃돈은 고용이 무너지는 순간 사라집니다.</p>
+
+<p>눈여겨볼 점은 이 급락이 조정 0.8521, 곧 초협력 문턱인 1보다 아래에서 일어났다는 것입니다. AI만으로 된 기업이 사람 기업보다 싸지기만 하면 시장은 넘어갑니다. 갑작스러운 고용 붕괴에 천장이 무너질 필요는 없습니다.</p>
+
+<!-- 6 -->
+<h2 id="s6"><span class="num">6</span>사람의 값은 연산 비용에 묶인다</h2>
+
+<p>기업이 어떤 사람에게 낼 수 있는 최대 금액, 곧 논문이 말하는 입찰가는 다음과 같습니다.</p>
+
+<div class="formula" role="figure" aria-label="입찰가 식">
+<math display="block">
+  <msub><mi>b</mi><mi>f</mi></msub><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo>
+  <mo>=</mo>
+  <mi>r</mi>
+  <mo>+</mo>
+  <msub><mi>β</mi><mi>f</mi></msub>
+  <mo>·</mo>
+  <mo stretchy="false">(</mo><mi>y</mi><mo>−</mo><msup><mi>y</mi><mi>M</mi></msup><mo stretchy="false">)</mo>
+</math>
+<p class="cap">논문 6.1절. 기업 f가 능력 y를 가진 사람에게 내는 입찰가입니다.</p>
+</div>
+
+<p><i>r</i>은 AI 복제본 하나를 빌리는 연산 비용, <i>y</i>는 사람의 능력, <i>y</i><sup>M</sup>은 AI의 능력, β<sub>f</sub>는 기업 f가 각 능력에 매기는 값입니다. 사람이 AI와 능력이 같으면 기업은 정확히 <i>r</i>만 냅니다. 사람이 AI보다 나은 만큼만 웃돈이 붙습니다.</p>
+
+<p>그래서 AI가 복제된다는 사실은 사람의 값을 올리는 근거가 아니라 사람의 값을 재는 기준선이 됩니다. 복제 덕분에 AI 한 단위의 값은 연산 비용으로 정해지고, 기업은 사람을 그 기준선과 비교합니다. AI가 사람을 따라잡을수록 웃돈이 줄고, 연산이 싸질수록 기준선 자체가 내려갑니다.</p>
+
+<p>2절의 두 기준선으로 읽으면 아래 숫자들의 뜻이 보입니다. 임금 숫자는 AI 복제본 하나를 빌리는 비용(1)의 몇 배인지를 뜻하고, 작은 글씨는 일하지 않을 때 얻는 바닥 0.25의 몇 배인지를 뜻합니다.</p>
+
+<p class="tbl-title">국면별 임금(전문가·조정자)과 고용</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>국면</th><th class="num">전문가</th><th class="num">조정자</th><th>고용</th></tr></thead>
+  <tbody>
+    <tr><td class="rowhead">사람만 있는 경제</td><td class="num">4.15<span class="sub">16.6배</span></td><td class="num">2.41<span class="sub">9.6배</span></td><td class="wide">14명 모두</td></tr>
+    <tr><td class="rowhead">최소 AGI</td><td class="num">2.90<span class="sub">11.6배</span></td><td class="num">1.30<span class="sub">5.2배</span></td><td class="wide">14명 모두</td></tr>
+    <tr><td class="rowhead">초능력 AI</td><td class="num">0.39<span class="sub">1.6배</span></td><td class="num">0.48<span class="sub">1.9배</span></td><td class="wide">전문가는 틈새시장, 조정자는 깊은 시장에서 AI와 함께</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="tbl-note">출처: 논문 2.3절의 예시 경제(연산 비용 r = 1, 외부 선택지 w = 1/4). 초협력 AI와 초지능 국면은 본문에 임금 수치가 없고, 조정자 일부 또는 전부가 일자리를 잃습니다.</p>
+
+<p>최소 AGI만 와도 14명은 모두 일하지만 전문가 임금은 30%, 조정자 임금은 46% 내려갑니다. 그래도 두 임금 모두 1보다 커서, 기업은 여전히 이들에게 AI 복제본 하나보다 많은 돈을 냅니다. 고용 통계만 보면 아무 일도 없는 것처럼 보이는 국면입니다.</p>
+
+<p>초능력 AI 국면에서는 두 임금이 모두 1 아래로 내려갑니다. 사람 한 명의 값이 AI 복제본 하나보다 작아진 것입니다. 그래도 바닥인 0.25보다는 높아서 사람들은 계속 일합니다.</p>
+
+<p>이 국면에서는 조정자(0.48)가 전문가(0.39)보다 많이 받습니다. AI는 모든 분야에서 전문가를 앞서지만 조정 점수는 사람 평균과 같은 0.78이어서, 0.97인 조정자는 여전히 AI보다 협업을 잘합니다. 논문은 점점 유능해지는 AI 복제본들의 산출을 조정자가 끌어올리기 때문에 조정의 값이 오른다고 설명합니다.</p>
+
+<p>숫자는 저자들이 스스로 ‘다소 임의적(ad hoc)’이라고 밝힌 예시용 함수에서 나왔습니다. 크기보다 방향을 읽어야 합니다.</p>
+
+<h3>재조직이 임금의 방향을 바꾼다</h3>
+
+<p>그렇다고 사람의 값이 늘 내려가기만 하지는 않습니다. 논문은 임금 변화를 기술 효과와 재조직 효과로 나눕니다(명제 6). 기술 효과는 기업 구성을 그대로 둔 채 AI가 좋아질 때의 변화이고, 재조직 효과는 기업 규모·AI 비중·인력 구성이 바뀌면서 생기는 변화입니다. 초록의 마지막 문장은 이렇습니다. <span lang="en">“Reorganization can reverse the technology effect on wages.”</span></p>
+
+<p>논문의 한 경로에서는 AI가 좋아지면서 기업 규모가 2에서 113으로 커지는 동안 사람 조정자의 값이 오르다가, AI가 더 좋아지자 다시 내려갑니다. 기업을 고정하고 계산하면 임금은 처음부터 계속 내려갑니다. 큰 기업일수록 조정 능력을 더 높이 치기 때문에, 기업이 커지는데 AI의 조정 능력은 아직 사람에 못 미치는 구간이 사람 조정자에게는 짧은 호시절이 됩니다.</p>
+
+<p>에세이에는 조금 더 낙관적인 문장도 있습니다. 최소 AGI 국면에서 AI와 기술이 겹치는 노동자의 임금은 연산 비용 쪽으로 내려가지만, 전문가와 사람 조정자는 전보다 높은 임금을 요구할 수 있다는 문장입니다. 그런데 같은 국면을 계산한 논문 예시에서는 전문가와 조정자의 임금도 내려갑니다. 누가 더 받게 될지는 그 사람의 능력이 AI와 얼마나 다른지, 기업이 어떻게 재편되는지에 달려 있다고 읽는 편이 정확합니다.</p>
+
+<h3>이득은 어디로 가나</h3>
+
+<p>AI가 좋아지면 모형 속 경제 전체의 잉여는 줄지 않고(명제 8), 깊은 시장의 가격은 AI 원가 수준으로 내려갑니다. 모형의 기업은 이윤이 0이고 연산은 원가에 공급되므로, 늘어난 이득과 줄어든 임금 몫은 더 싸진 상품을 사는 소비자에게 갑니다. 사람은 노동자로서 잃고 소비자로서 얻는 셈이며, 손익은 무엇을 얼마나 사고 어떤 일을 하느냐에 따라 사람마다 다릅니다.</p>
+
+<!-- 7 -->
+<h2 id="s7"><span class="num">7</span>지금은 어디쯤인가</h2>
+
+<p>논문이 모은 증거는 AI의 개인 능력은 빠르게 오르지만 조정은 문턱에 한참 못 미친다는 쪽을 가리킵니다. 짧고 경계가 분명한 과제에서는 AI가 전문가와 비슷하거나 낫지만, 여러 단계가 이어지는 긴 작업과 여러 에이전트의 협업에서는 성과가 크게 떨어집니다.</p>
+
+<p class="tbl-title">개인 능력과 조정 능력의 현재 수준</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>무엇을 쟀나</th><th>결과</th><th>논문이 인용한 출처</th></tr></thead>
+  <tbody>
+    <tr><td>전문 직무 산출물(GDPval, 44개 직업)</td><td>경계가 분명한 산출물의 48~71%에서 전문가와 같거나 나음</td><td>Patwardhan et al. (2025)</td></tr>
+    <tr><td>한 번에 끝나는 과제와 여러 단계 작업(Mercor)</td><td>한 번에 끝나는 과제 67%, 여러 단계 작업 24%</td><td>Vidgen et al. (2025); Vidgen &amp; Mercor Research (2026)</td></tr>
+    <tr><td>연구 엔지니어링</td><td>2시간 과제는 전문가 점수의 4배, 32~48시간 과제는 절반</td><td>Wijk et al. (2024); Starace et al. (2025)</td></tr>
+    <tr><td>AI 조정 지수의 추정치(다중 에이전트 산출의 규모 지수)</td><td>0.48~0.68. 에이전트를 두 배로 늘려도 산출은 1.4~1.6배에 그침</td><td>Ord (2026)</td></tr>
+    <tr><td>다중 에이전트의 실패</td><td>작업의 41~87% 실패, 오류 최대 17.2배 증폭</td><td>Cemri et al. (2025); Kim et al. (2025); Yang et al. (2026)</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="tbl-note">출처: 논문 7.2절이 인용한 결과를 옮겼습니다.</p>
+
+<p>표의 17.2배는 에이전트들이 서로 연락하지 않고 각자 낸 답을 그대로 이어 붙인 팀에서 나온 값입니다. 같은 실험에서 조율자가 결과를 검토한 팀은 4.4배였습니다. 팀을 어떻게 짜느냐에 따라 조정의 성패가 크게 갈린다는 뜻인데, 이 실험(Kim et al.)은 <a href="/post/ai-organization-2/">하편</a>에서 자세히 읽습니다.</p>
+
+<p>기업에서도 개인 능력이 먼저 왔다는 흔적이 보입니다. 논문이 인용한 연구에 따르면 AI 네이티브 스타트업은 직원이 25% 적고 신입과 관리자 비중이 약 15% 낮으며 조직이 더 평평합니다. AI를 쓰는 개인이 두 사람 팀만큼 산출했다는 실험도 있고, 기업들은 전체 고용을 줄이지 않은 채 반복 업무에서 인력을 빼고 있습니다.</p>
+
+<p>노동시장의 큰 숫자는 아직 조용합니다. 챗봇 도입은 전체 소득과 노동시간을 거의 바꾸지 않았고, 아낀 시간 중 임금으로 이어진 몫은 3~7%였습니다(에이전트 AI 이전 자료). 반면 AI 노출 직종의 신입 고용은 채용 축소로 7.7~19% 줄고 초임은 4.2% 내려갔으며, 경력자의 고용과 임금은 유지되거나 올랐습니다.</p>
+
+<p>이 그림은 네 국면 가운데 아래쪽 절반, 곧 조정 문턱 아래와 잘 맞습니다. 기업은 커지기보다 작고 평평해지고, 조정은 사람의 몫으로 남으며, 능력이 AI와 가장 가까운 신입이 먼저 압박을 받습니다. 에세이가 고용률보다 임금과 직무 구성을 먼저 보라고 하는 이유도 여기에 있습니다. 임금 효과는 조직 재편보다 먼저 오기 때문에, 고용률이 그대로라는 사실은 AI가 아무 영향도 주지 않았다는 증거가 되지 못합니다.</p>
+
+<!-- 8 -->
+<h2 id="s8"><span class="num">8</span>읽을 때 붙잡아야 할 가정</h2>
+
+<ol class="assume">
+  <li><strong>시나리오이지 예측이 아닙니다.</strong> 네 국면은 시간표가 아니고, 저자들은 어느 능력이 먼저 문턱을 넘을지 말하지 않습니다. 결과는 모형의 가정에서 나온 것입니다.</li>
+  <li><strong>집중이 곧 독점은 아닙니다.</strong> 모형의 기업은 가격과 임금을 주어진 것으로 받아들이고 이윤이 0이라서, 시장이 한 기업에 모여도 독점 가격을 매기지 않습니다. 집중이 시장지배력으로 이어지는 문제는 모형 밖에 있고, 저자들도 규제·AI 공급사 간 경쟁·용량 제약·경직된 공급 계약 때문에 현실에서는 ‘기업 특이점’이 막힐 가능성이 크다고 적었습니다.</li>
+  <li><strong>연산은 원가로 무한히 공급됩니다.</strong> 이 가정 덕분에 AI는 초과이윤을 얻지 못하고 이득은 소비자에게 갑니다. 연산과 모델을 가진 소수 기업이 초과이윤을 얻는 현실에서는 분배 그림이 달라집니다.</li>
+  <li><strong>생산함수는 축약형입니다.</strong> 저자들은 예시 함수를 ‘다소 임의적’이라고 부르고, 가리카노(2000)의 지식 위계 모형처럼 기업 내부 구조를 직접 그리지 않습니다. 숫자보다 메커니즘을 읽어야 합니다.</li>
+  <li><strong>‘AI 중심 기업’은 AI 개발사가 아닙니다.</strong> 논문의 거대 기업은 어느 산업에서든 일하는 주체의 대부분이 AI 에이전트인 기업입니다.</li>
+</ol>
+
+<!-- 9 -->
+<h2 id="s9"><span class="num">9</span>무엇을 재고 지켜볼까</h2>
+
+<p>논문의 큰 결론은 숫자 하나, AI의 조정 지수에 걸려 있습니다. 저자들은 결론에서 문턱 가까이 있는 경제는 어떤 벤치마크에도 잡히지 않을 만큼 작은 조정 개선으로 재편될 수 있다고 경고합니다.</p>
+
+<ul class="props">
+  <li><strong>조정을 재는 벤치마크</strong>: 지금의 벤치마크는 대부분 AI 하나의 능력을 잽니다. 저자들은 같은 AI 복제본을 늘릴 때 산출이 어떻게 늘어나는지 재자고 제안합니다.</li>
+  <li><strong>기업 통계</strong>: 직원 수만으로는 AI 중심 기업의 크기를 잴 수 없습니다. 저자들은 AI 연산까지 포함한 조직 규모를 기록하자고 제안합니다.</li>
+  <li><strong>인력 분류</strong>: 고용주-근로자 연결 자료로 어떤 능력의 사람이 어떤 기업으로 옮겨 가는지 검증해야 합니다.</li>
+  <li><strong>인과 식별</strong>: 조정 지수는 실험으로 잴 수 있는 모수입니다. 같은 과업에 투입하는 에이전트 수를 무작위로 바꾸면 규모 탄력성을 바로 추정할 수 있습니다. 에이전트 수를 1개에서 9개까지 바꿔 본 실험은 하편에서 다룹니다. 반대로 기업 자료에서 AI 도입과 기업 규모의 상관만 보면, 원래 조정을 잘하는 기업이 AI를 먼저 들이는 선택 편의가 섞입니다.</li>
+  <li><strong>국내에서 먼저 볼 지표</strong>: 고용률보다 신입 채용 규모, 초임, 직무 구성의 변화입니다. 경쟁정책은 수요가 크고 제품이 표준화된 시장, 곧 논문의 ‘깊은 시장’에서 먼저 시험대에 오를 수 있습니다.</li>
+</ul>
+
+<h2 id="end">맺으며: 코즈의 계산은 그대로다</h2>
+
+<p>코즈는 은퇴하지 않았습니다. 기업이 안에서 처리하는 비용과 시장에서 처리하는 비용이 같아지는 곳에서 멈춘다는 그의 계산은 그대로이고, AI는 그 계산에 들어가는 숫자를 바꿀 뿐입니다. 개인 능력이 좋아지는 동안 기업은 작고 평평해지며, 사람의 값은 연산 비용에 묶여 서서히 내려갈 수 있습니다. 조정 능력이 문턱을 넘으면 같은 계산이 거대 기업이라는 전혀 다른 답을 냅니다.</p>
+
+<p>그래서 물어야 할 질문도 바뀝니다. ‘AI가 사람보다 똑똑한가’보다 ‘AI끼리 얼마나 잘 함께 일하는가’가 기업의 크기와 사람의 값을 정합니다.</p>
+
+<p>하편 <a href="/post/ai-organization-2/">「나눌 수 있는 일, 이어 가야 하는 일」</a>은 이 질문을 실험으로 옮깁니다. 구글 리서치·구글 딥마인드·MIT 연구진은 같은 계산 예산을 에이전트 하나에 몰아줄 때와 여럿에 나눠 줄 때를 260가지 구성으로 비교했습니다.</p>
+
+<h2 id="refs">참고 자료</h2>
+
+<ol class="refs">
+  <li>Imas, A., Koh, A., &amp; Legg, S. (2026). <a href="https://storage.googleapis.com/deepmind-media/papers/organizing-intelligence.pdf">Organizing Intelligence</a>. Google DeepMind working paper, 2026년 10월 29일. <a href="https://arxiv.org/abs/2611.05417">arXiv:2611.05417</a>.</li>
+  <li>Imas, A., Koh, A., &amp; Legg, S. (2026). <a href="https://institute.deepmind.com/essays/the-economics-of-intelligence">The Economics of Intelligence: How and when does AGI lead to economic transformation?</a> DeepMind Institute.</li>
+  <li>Shahidi, P., Rusak, G., Manning, B. S., Fradkin, A., &amp; Horton, J. J. (2025). <a href="https://www.nber.org/papers/w34468">The Coasean Singularity? Demand, Supply, and Market Design with AI Agents</a>. NBER Working Paper 34468.</li>
+  <li>Kim, Y., Gu, K., Park, C., et al. (2026). <a href="https://arxiv.org/abs/2512.08296">Towards a Science of Scaling Agent Systems</a>. arXiv:2512.08296 (v3).</li>
+  <li>Coase, R. H. (1937). The Nature of the Firm. <i>Economica</i>, 4(16), 386–405.</li>
+  <li>Legg, S., &amp; Hutter, M. (2007). Universal Intelligence: A Definition of Machine Intelligence. <i>Minds and Machines</i>, 17(4), 391–444.</li>
+  <li>Kremer, M. (1993). The O-Ring Theory of Economic Development. <i>Quarterly Journal of Economics</i>, 108(3), 551–575.</li>
+  <li>Garicano, L. (2000). Hierarchies and the Organization of Knowledge in Production. <i>Journal of Political Economy</i>, 108(5), 874–904.</li>
+  <li>Brooks, F. P. (1975). <i>The Mythical Man-Month</i>. Addison-Wesley.</li>
+</ol>
+<p class="tbl-note">7절의 실증 수치(GDPval, Mercor, 다중 에이전트의 규모 지수와 실패율, 스타트업 인력 구성, 신입 고용과 초임 변화)는 원 논문 7.2절의 인용을 재인용했습니다.</p>
+
+<footer class="site">
+  기준일 2026년 11월 19일. 논문의 2026년 10월 29일 판(arXiv v1)과 같은 날 공개된 에세이를 읽고 썼습니다. 논문은 저자 개인의 견해이며 구글의 전망이나 제품 계획이 아니라고 밝힙니다. 표와 그래프의 숫자는 논문 예시 경제에서 나온 값입니다.
+</footer>
+
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var PHI = 1.75, REF = 0.75, MMAX = 60;
+  var W = 640, H = 340, ML = 52, MR = 28, MT = 30, MB = 46;
+  var PW = W - ML - MR, PH = H - MT - MB;
+  var NS = 'http://www.w3.org/2000/svg';
+
+  // Draw at the container's real pixel width so chart text stays at its CSS size on phones.
+  function layout() {
+    var w = Math.round((svg.parentNode && svg.parentNode.clientWidth) || 640);
+    W = Math.max(300, Math.min(760, w));
+    H = Math.round(Math.max(250, Math.min(340, W * 0.56)));
+    ML = W < 480 ? 40 : 52;
+    MR = W < 480 ? 14 : 28;
+    MT = 30; MB = 46;
+    PW = W - ML - MR; PH = H - MT - MB;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  }
+
+  var svg = document.getElementById('ceiling-svg');
+  var slider = document.getElementById('coord');
+  var outEl = document.getElementById('coord-out');
+  var readout = document.getElementById('ceiling-readout');
+  var tip = document.getElementById('ceiling-tip');
+  var tbody = document.getElementById('ceiling-tbody');
+  var thSel = document.getElementById('ceiling-th-sel');
+  var presets = Array.prototype.slice.call(document.querySelectorAll('.presets [data-y]'));
+  if (!svg || !slider) return;
+
+  var state = { y: parseFloat(slider.value), top: 1, hover: null };
+
+  function f(m, y) { return Math.exp(PHI * m / (1 + m)) * Math.pow(1 + m, y - 1); }
+  function mstar(y) { return y < 1 ? PHI / (1 - y) - 1 : Infinity; }
+  function fmt1(v) { return (Math.round(v * 10) / 10).toFixed(1); }
+  function fmt2(v) { return v.toFixed(2); }
+  function xs(m) { return ML + (m / MMAX) * PW; }
+  function ys(v) { return MT + (1 - v / state.top) * PH; }
+  function niceStep(raw) {
+    var p = Math.pow(10, Math.floor(Math.log10(raw)));
+    var n = raw / p;
+    var s = n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10;
+    return s * p;
+  }
+  function el(name, attrs, text) {
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) { if (Object.prototype.hasOwnProperty.call(attrs, k)) e.setAttribute(k, attrs[k]); }
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function render() {
+    var y = state.y, i, m;
+    layout();
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+    var N = 240, sel = [], ref = [], ymax = 0;
+    for (i = 0; i <= N; i++) {
+      m = MMAX * i / N;
+      var a = f(m, y), b = f(m, REF);
+      sel.push([m, a]); ref.push([m, b]);
+      if (a > ymax) ymax = a;
+      if (b > ymax) ymax = b;
+    }
+    var ymaxPad = ymax * 1.12; // headroom so the peak label never sits on the curve
+    var step = niceStep(ymaxPad / 4.5);
+    state.top = Math.ceil(ymaxPad / step - 1e-9) * step;
+    var dec = Math.abs(step - Math.round(step)) < 1e-9 ? 0 : 1;
+
+    var g = el('g', {});
+    for (var t = 0; t <= state.top + 1e-9; t += step) {
+      var yy = ys(t);
+      g.appendChild(el('line', { x1: ML, x2: W - MR, y1: yy, y2: yy, 'class': t === 0 ? 'baseline' : 'gridline' }));
+      g.appendChild(el('text', { x: ML - 8, y: yy + 4, 'text-anchor': 'end', 'class': 'tick' }, t.toFixed(dec)));
+    }
+    for (var xm = 0; xm <= MMAX; xm += 10) {
+      g.appendChild(el('text', { x: xs(xm), y: H - MB + 18, 'text-anchor': 'middle', 'class': 'tick' }, String(xm)));
+    }
+    g.appendChild(el('text', { x: ML + PW / 2, y: H - 8, 'text-anchor': 'middle', 'class': 'axis-title' }, '기업 인원 m (명)'));
+    g.appendChild(el('text', { x: 4, y: 16, 'class': 'axis-title' }, '1인당 생산'));
+    svg.appendChild(g);
+
+    function pathOf(pts) {
+      return pts.map(function (p, j) { return (j ? 'L' : 'M') + xs(p[0]).toFixed(1) + ' ' + ys(p[1]).toFixed(1); }).join('');
+    }
+    svg.appendChild(el('path', { d: pathOf(ref), 'class': 'line s2' }));
+    svg.appendChild(el('path', { d: pathOf(sel), 'class': 'line s1' }));
+
+    var mr = mstar(REF), vr = f(mr, REF);
+    svg.appendChild(el('circle', { cx: xs(mr), cy: ys(vr), r: 4.5, 'class': 'dot s2' }));
+    // Put the reference label on the side of the orange curve away from the blue one.
+    var refLabelY = y < REF - 0.005 ? ys(vr) - 14 : Math.min(ys(vr) + 36, ys(0) - 8);
+    svg.appendChild(el('text', { x: xs(mr) + 8, y: refLabelY, 'class': 'dlabel quiet' }, '전문가 팀의 정점 6'));
+
+    var ms = mstar(y), label, lx, ly, anchor = 'start';
+    if (ms <= MMAX) {
+      var vs = f(ms, y);
+      svg.appendChild(el('line', { x1: xs(ms), x2: xs(ms), y1: ys(vs) + 7, y2: ys(0), 'class': 'guide' }));
+      svg.appendChild(el('circle', { cx: xs(ms), cy: ys(vs), r: 5, 'class': 'dot s1' }));
+      label = '정점 m* = ' + fmt1(ms);
+      lx = xs(ms) + 8; ly = ys(vs) - 14;
+      if (lx > W - MR - 96) { anchor = 'end'; lx = xs(ms) - 8; }
+    } else {
+      label = ms === Infinity ? '정점 없음 →' : '정점 m* ≈ ' + fmt1(ms) + ' (범위 밖) →';
+      lx = W - MR; ly = ys(f(MMAX, y)) - 12; anchor = 'end';
+    }
+    svg.appendChild(el('text', { x: lx, y: Math.max(ly, MT + 4), 'text-anchor': anchor, 'class': 'dlabel' }, label));
+
+    var hov = el('g', { 'class': 'hover', visibility: 'hidden' });
+    hov.appendChild(el('line', { x1: 0, x2: 0, y1: MT, y2: ys(0), 'class': 'xhair' }));
+    hov.appendChild(el('circle', { cx: 0, cy: 0, r: 4.5, 'class': 'dot s2 hdot2' }));
+    hov.appendChild(el('circle', { cx: 0, cy: 0, r: 4.5, 'class': 'dot s1 hdot1' }));
+    svg.appendChild(hov);
+    svg.appendChild(el('rect', { x: ML, y: MT, width: PW, height: PH, 'class': 'hit' }));
+
+    if (ms === Infinity) {
+      readout.textContent = '평균 조정 점수 ' + fmt2(y) + ': 정점이 없습니다. 인원을 늘릴수록 1인당 생산이 계속 늘어나 코즈의 천장이 사라집니다.';
+    } else if (ms > MMAX) {
+      readout.textContent = '평균 조정 점수 ' + fmt2(y) + ': 최적 규모 m* ≈ ' + fmt1(ms) + '명. 천장이 그래프 밖으로 올라갔습니다.';
+    } else {
+      readout.textContent = '평균 조정 점수 ' + fmt2(y) + ': 최적 규모 m* = ' + fmt1(ms) + '명. 이보다 커지면 1인당 생산이 줄어듭니다.';
+    }
+    outEl.textContent = fmt2(y);
+    presets.forEach(function (btn) {
+      var v = parseFloat(btn.getAttribute('data-y'));
+      btn.setAttribute('aria-pressed', Math.abs(v - y) < 0.0005 ? 'true' : 'false');
+    });
+
+    if (thSel) thSel.textContent = '조정 ' + fmt2(y);
+    if (tbody) {
+      while (tbody.firstChild) tbody.removeChild(tbody.firstChild);
+      for (var mm = 0; mm <= MMAX; mm += 5) {
+        var tr = document.createElement('tr');
+        [String(mm), f(mm, y).toFixed(2), f(mm, REF).toFixed(2)].forEach(function (v) {
+          var td = document.createElement('td');
+          td.className = 'num';
+          td.textContent = v;
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      }
+    }
+    if (state.hover != null) showHover(state.hover);
+  }
+
+  function showHover(m) {
+    state.hover = m;
+    var hov = svg.querySelector('.hover');
+    if (!hov) return;
+    hov.setAttribute('visibility', 'visible');
+    var x = xs(m), a = f(m, state.y), b = f(m, REF);
+    var xl = hov.querySelector('.xhair');
+    xl.setAttribute('x1', x); xl.setAttribute('x2', x);
+    var d1 = hov.querySelector('.hdot1'); d1.setAttribute('cx', x); d1.setAttribute('cy', ys(a));
+    var d2 = hov.querySelector('.hdot2'); d2.setAttribute('cx', x); d2.setAttribute('cy', ys(b));
+
+    tip.textContent = '';
+    var head = document.createElement('div');
+    head.className = 'tip-head';
+    head.textContent = '인원 ' + m + '명일 때 1인당 생산';
+    tip.appendChild(head);
+    [[a, '조정 ' + fmt2(state.y), 's1'], [b, '전문가 팀 0.75', 's2']].forEach(function (r) {
+      var row = document.createElement('div'); row.className = 'tip-row';
+      var key = document.createElement('i'); key.className = 'lkey ' + r[2];
+      var val = document.createElement('strong'); val.textContent = r[0].toFixed(2);
+      var lab = document.createElement('span'); lab.className = 'tip-lab'; lab.textContent = r[1];
+      row.appendChild(key); row.appendChild(val); row.appendChild(lab);
+      tip.appendChild(row);
+    });
+    tip.hidden = false;
+    var rect = svg.getBoundingClientRect();
+    var scale = rect.width / W, px = x * scale, tw = tip.offsetWidth;
+    var left = px + 14;
+    if (left + tw > rect.width) left = px - 14 - tw;
+    tip.style.left = Math.max(0, left) + 'px';
+    tip.style.top = Math.round(MT * scale) + 'px';
+  }
+
+  function hideHover() {
+    state.hover = null;
+    var hov = svg.querySelector('.hover');
+    if (hov) hov.setAttribute('visibility', 'hidden');
+    tip.hidden = true;
+  }
+
+  function mFromEvent(ev) {
+    var rect = svg.getBoundingClientRect();
+    var x = (ev.clientX - rect.left) * (W / rect.width);
+    var m = Math.round((x - ML) / PW * MMAX);
+    return Math.max(0, Math.min(MMAX, m));
+  }
+
+  svg.addEventListener('pointermove', function (ev) { showHover(mFromEvent(ev)); });
+  svg.addEventListener('pointerdown', function (ev) { showHover(mFromEvent(ev)); });
+  svg.addEventListener('pointerleave', hideHover);
+  svg.addEventListener('focus', function () { showHover(state.hover == null ? 10 : state.hover); });
+  svg.addEventListener('blur', hideHover);
+  svg.addEventListener('keydown', function (ev) {
+    if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') {
+      var m = state.hover == null ? 10 : state.hover;
+      m += ev.key === 'ArrowRight' ? 1 : -1;
+      showHover(Math.max(0, Math.min(MMAX, m)));
+      ev.preventDefault();
+    } else if (ev.key === 'Escape') {
+      hideHover();
+    }
+  });
+  slider.addEventListener('input', function () { state.y = parseFloat(slider.value); render(); });
+  presets.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var v = parseFloat(btn.getAttribute('data-y'));
+      slider.value = String(v);
+      state.y = v;
+      render();
+    });
+  });
+  var resizeQueued = false;
+  window.addEventListener('resize', function () {
+    if (resizeQueued) return;
+    resizeQueued = true;
+    window.requestAnimationFrame(function () { resizeQueued = false; render(); });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
